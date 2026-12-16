@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Xưởng Cá — demo cá lắp bộ phận</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#041422;color:#e8f6ff;font-family:'Segoe UI',Tahoma,sans-serif;user-select:none;min-height:100vh}
+  header{display:flex;align-items:center;gap:14px;padding:10px 18px;background:linear-gradient(#0b3550,#072538);border-bottom:2px solid #13506f}
+  header h1{margin:0;font-size:22px}
+  header .sub{opacity:.7;font-size:13px}
+  header a{color:#fff;text-decoration:none;background:#0097a7;padding:6px 12px;border-radius:10px;font-weight:bold;font-size:13px}
+  main{display:flex;gap:14px;padding:14px;align-items:flex-start;justify-content:center;flex-wrap:wrap}
+  #tankWrap{flex:1 1 640px;max-width:920px}
+  #tank{width:100%;border-radius:16px;border:3px solid #13506f;display:block;cursor:pointer;background:#0a3a55}
+  #tankBar{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+  #selInfo{flex:1;font-size:13px;opacity:.9;min-width:200px}
+  #editor{flex:0 0 400px;background:#082c42;border:2px solid #13506f;border-radius:16px;padding:12px}
+  #preview{width:100%;border-radius:12px;background:radial-gradient(#1a6f97,#0a3a55);display:block}
+  #fishName{font-size:18px;font-weight:bold;margin-top:8px}
+  #rarity{font-size:13px;margin:2px 0 8px;font-weight:bold}
+  .slot{margin-bottom:8px}
+  .slot h4{margin:0 0 4px;font-size:13px;opacity:.85}
+  .opts{display:flex;gap:5px;flex-wrap:wrap}
+  .opt{background:#0c3a56;border:2px solid #1b5f82;border-radius:9px;padding:2px 2px 1px;cursor:pointer;text-align:center;font-size:11px;line-height:1.25;color:#dff}
+  .opt canvas{display:block;width:62px;height:40px}
+  .opt.on{border-color:#ffd54f;background:#164f6f}
+  .opt .r{color:#ffd54f;font-size:9px}
+  .sw{width:30px;height:30px;border-radius:50%;border:3px solid #fff3;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:bold;color:#fff;text-shadow:0 1px 2px #000}
+  .sw.on{border-color:#ffd54f;transform:scale(1.1)}
+  .row{display:flex;gap:8px;margin-top:10px}
+  .row button{flex:1}
+  button{font-family:inherit;font-weight:bold;border:none;border-radius:10px;padding:8px 12px;cursor:pointer;background:linear-gradient(#4dd0e1,#0097a7);color:#fff;font-size:13px;box-shadow:0 2px 0 #00606b}
+  button.gold{background:linear-gradient(#ffe082,#ff8f00);box-shadow:0 2px 0 #a65c00}
+  button.pink{background:linear-gradient(#f48fb1,#d81b60);box-shadow:0 2px 0 #880e4f}
+  button.gray{background:linear-gradient(#90a4ae,#546e7a);box-shadow:0 2px 0 #37474f}
+  button:disabled{opacity:.45;cursor:default}
+  #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#000c;padding:10px 18px;border-radius:12px;font-weight:bold;opacity:0;transition:opacity .25s;pointer-events:none}
+  #toast.show{opacity:1}
+  .hint{font-size:12px;opacity:.6;margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html">← Về hồ cá</a>
+  <h1>🧬 Xưởng Cá</h1>
+  <span class="sub">Demo cá lắp từ bộ phận · hình vẽ tạm bằng code</span>
+</header>
+<main>
+  <section id="tankWrap">
+    <canvas id="tank" width="900" height="560"></canvas>
+    <div id="tankBar">
+      <span id="selInfo"></span>
+      <button class="pink" id="breedBtn" disabled>💞 Lai 2 cá đã chọn</button>
+      <button id="editBtn" disabled>✏️ Mở trong xưởng</button>
+      <button class="gray" id="releaseBtn" disabled>Thả về biển</button>
+    </div>
+    <div class="hint">Bấm vào cá để chọn (tối đa 2 con). Chọn 2 con rồi bấm Lai: cá con nhận ngẫu nhiên từng bộ phận của bố hoặc mẹ, đôi khi đột biến ra bộ phận mới.</div>
+  </section>
+  <aside id="editor">
+    <canvas id="preview" width="400" height="230"></canvas>
+    <div id="fishName"></div>
+    <div id="rarity"></div>
+    <div id="slots"></div>
+    <div class="row">
+      <button class="gray" id="randBtn">🎲 Ngẫu nhiên</button>
+      <button class="gold" id="addBtn">🐟 Thả vào hồ</button>
+    </div>
+  </aside>
+</main>
+<div id="toast"></div>
+
+<script>
+'use strict';
+// ============================================================================
+// Thay hình vẽ tạm bằng ảnh thật: khai báo theo khoá "slot.id".
+//   - Ảnh vẽ cá quay đầu sang PHẢI.
+//   - (ax, ay): điểm neo trong ảnh, tỉ lệ 0..1 (đuôi: điểm nối với thân; vây: gốc vây; thân/mắt: tâm).
+//   - w: bề rộng theo đơn vị cá (thân "Tròn" dài 124 đơn vị, cao 100).
+// Ví dụ:
+//   'tail.quat': { src: 'assets/fish-parts/tail_quat.png', ax: 1, ay: 0.5, w: 60 },
+//   'body.tron': { src: 'assets/fish-parts/body_tron.png', ax: 0.5, ay: 0.5, w: 130 },
+// Ảnh thật không được tô màu theo hệ, nên nên vẽ sẵn từng màu nếu cần.
+// ============================================================================
+const PART_ART = {
+};
+
+// ---------------------------------------------------------------- dữ liệu bộ phận
+const ELEMENTS = {
+  kim:  { name: 'Kim',  base: '#f4c542', dark: '#9c6f0c', light: '#fff4c9', fin: '#ffe08a' },
+  moc:  { name: 'Mộc',  base: '#5cc85a', dark: '#24692b', light: '#dcf7cf', fin: '#a6e88a' },
+  thuy: { name: 'Thủy', base: '#3fa6e8', dark: '#185a96', light: '#d8f1ff', fin: '#94d6ff' },
+  hoa:  { name: 'Hỏa',  base: '#f2603a', dark: '#93240f', light: '#ffdcc8', fin: '#ffa15e' },
+  tho:  { name: 'Thổ',  base: '#c08a4e', dark: '#62401c', light: '#f5e3c8', fin: '#e3b780' },
+};
+// r = độ hiếm của bộ phận (1..3), cộng dồn ra độ hiếm của cá
+const BODIES = {
+  tron: { name: 'Tròn',    r: 1, rx: 62,  ry: 50, nk: .28, hk: 1 },
+  thoi: { name: 'Thoi',    r: 1, rx: 90,  ry: 36, nk: .22, hk: .8 },
+  cao:  { name: 'Đĩa cao', r: 2, rx: 56,  ry: 66, nk: .2,  hk: 1.1 },
+  dai:  { name: 'Dài',     r: 2, rx: 110, ry: 26, nk: .35, hk: .7 },
+  noc:  { name: 'Nóc',     r: 3, rx: 60,  ry: 58, nk: .16, hk: 1.2 },
+};
+const TAILS = {
+  quat: { name: 'Quạt',    r: 1, len: 56,  d: 'M0,-9 Q-22,-30 -56,-44 Q-40,0 -56,44 Q-22,30 0,9 Z' },
+  tron: { name: 'Tròn',    r: 1, len: 64,  d: 'M0,-9 C-18,-42 -64,-42 -64,0 C-64,42 -18,42 0,9 Z' },
+  che:  { name: 'Chẻ đôi', r: 2, len: 60,  d: 'M0,-9 Q-25,-28 -60,-50 Q-38,-12 -30,0 Q-38,12 -60,50 Q-25,28 0,9 Z' },
+  kiem: { name: 'Kiếm',    r: 2, len: 70,  d: 'M0,-8 Q-30,-22 -72,-8 L-50,0 L-72,8 Q-30,22 0,8 Z' },
+  lua:  { name: 'Lụa',     r: 3, len: 118, d: 'M0,-10 C-35,-48 -85,-40 -118,-18 C-95,-6 -100,8 -116,30 C-80,44 -40,34 0,10 Z' },
+};
+const DORSALS = {
+  none: { name: 'Không',  r: 1, d: null },
+  buom: { name: 'Buồm',   r: 1, d: 'M22,4 Q8,-50 -40,-30 Q-30,-12 -34,4 Z' },
+  gai:  { name: 'Gai',    r: 2, d: 'M24,4 L16,-22 L8,0 L0,-30 L-8,0 L-16,-26 L-24,0 L-30,-18 L-34,4 Z' },
+  lua:  { name: 'Lụa',    r: 3, d: 'M20,4 C10,-40 -30,-60 -80,-40 C-55,-30 -40,-12 -30,4 Z' },
+};
+const PECTS = {
+  nho:  { name: 'Nhỏ',     r: 1, d: 'M0,0 Q-14,10 -22,20 Q-6,18 4,4 Z' },
+  tron: { name: 'Tròn',    r: 1, d: 'M0,0 C-10,4 -30,22 -20,30 C-10,34 2,14 4,2 Z' },
+  canh: { name: 'Cánh tiên', r: 3, d: 'M0,0 C-20,-12 -62,-4 -66,22 C-42,28 -20,28 4,6 Z' },
+};
+const EYES = {
+  tron: { name: 'Tròn', r: 1 },
+  to:   { name: 'To',   r: 2 },
+  luom: { name: 'Lườm', r: 2 },
+  sao:  { name: 'Sao',  r: 3 },
+};
+const PATTERNS = {
+  tron: { name: 'Trơn',  r: 1 },
+  soc:  { name: 'Sọc',   r: 1 },
+  cham: { name: 'Chấm',  r: 2 },
+  vay:  { name: 'Vảy',   r: 2 },
+  van:  { name: 'Vân loang', r: 3 },
+};
+const SLOTS = [
+  { key: 'body',    label: 'Thân',     opts: BODIES },
+  { key: 'tail',    label: 'Đuôi',     opts: TAILS },
+  { key: 'dorsal',  label: 'Vây lưng', opts: DORSALS },
+  { key: 'pect',    label: 'Vây ngực', opts: PECTS },
+  { key: 'eye',     label: 'Mắt',      opts: EYES },
+  { key: 'pattern', label: 'Hoa văn',  opts: PATTERNS },
+];
+const RARITY = [null,
+  { name: 'Thường',      color: '#cfd8dc', glow: null },
+  { name: 'Hiếm',        color: '#69f0ae', glow: '#5dff6a' },
+  { name: 'Sử thi',      color: '#ffe14d', glow: '#ffe14d' },
+  { name: 'Huyền thoại', color: '#d68bff', glow: '#c860ff' },
+  { name: 'Thần',        color: '#ff6b6b', glow: '#ff3b3b' },
+];
+
+// ---------------------------------------------------------------- tiện ích
+const $ = id => document.getElementById(id);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const rand = (a, b) => a + Math.random() * (b - a);
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const keys = o => Object.keys(o);
+function hexA(h, a) { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; }
+function rng(seed) { return () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+let toastT;
+function toast(msg) { const el = $('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2600); }
+
+const paths = new Map();
+const P = d => { if (!paths.has(d)) paths.set(d, new Path2D(d)); return paths.get(d); };
+
+const art = {};
+for (const [k, v] of Object.entries(PART_ART)) {
+  const img = new Image(); img.onload = () => { art[k] = { ...v, img }; }; img.src = v.src;
+}
+function drawArt(ctx, key) {
+  const a = art[key]; if (!a) return false;
+  const h = a.w * a.img.height / a.img.width;
+  ctx.drawImage(a.img, -a.ax * a.w, -a.ay * h, a.w, h);
+  return true;
+}
+
+// ---------------------------------------------------------------- gen & độ hiếm
+function randomGenes() {
+  const g = {};
+  for (const s of SLOTS) g[s.key] = pick(keys(s.opts));
+  g.el = pick(keys(ELEMENTS)); g.el2 = Math.random() < .5 ? g.el : pick(keys(ELEMENTS));
+  g.seed = Math.floor(Math.random() * 1e9); g.mut = 0;
+  return g;
+}
+function rarityOf(g) {
+  let sum = SLOTS.reduce((s, sl) => s + sl.opts[g[sl.key]].r, 0) + (g.el !== g.el2 ? 1 : 0) + (g.mut || 0);
+  return clamp(1 + Math.floor((sum - 6) / 2.2), 1, 5);
+}
+function nameOf(g) { return `Cá ${ELEMENTS[g.el].name} ${BODIES[g.body].name.toLowerCase()} · đuôi ${TAILS[g.tail].name.toLowerCase()}`; }
+function breed(a, b) {
+  const c = {}; let mut = 0;
+  for (const s of SLOTS) {
+    if (Math.random() < .12) { c[s.key] = pick(keys(s.opts)); if (c[s.key] !== a[s.key] && c[s.key] !== b[s.key]) mut++; }
+    else c[s.key] = (Math.random() < .5 ? a : b)[s.key];
+  }
+  c.el = (Math.random() < .5 ? a : b).el;
+  c.el2 = Math.random() < .1 ? pick(keys(ELEMENTS)) : (Math.random() < .5 ? a : b).el2;
+  c.seed = Math.floor(Math.random() * 1e9); c.mut = Math.min(3, mut);
+  return { genes: c, mutated: mut };
+}
+
+// ---------------------------------------------------------------- vẽ cá
+// Cá vẽ tại gốc toạ độ, quay đầu sang phải (+x).
+function bodyPath(B) {
+  if (B._p) return B._p;
+  const { rx, ry, nk, hk } = B, p = new Path2D();
+  p.moveTo(rx, 0);
+  p.bezierCurveTo(rx, -ry * .62 * hk, rx * .45, -ry, -rx * .05, -ry);
+  p.bezierCurveTo(-rx * .55, -ry, -rx * .85, -ry * nk * 1.8, -rx, -ry * nk);
+  p.lineTo(-rx, ry * nk);
+  p.bezierCurveTo(-rx * .85, ry * nk * 1.8, -rx * .55, ry, -rx * .05, ry);
+  p.bezierCurveTo(rx * .45, ry, rx, ry * .62 * hk, rx, 0);
+  p.closePath();
+  return B._p = p;
+}
+
+function fin(ctx, path, fill, stroke, sil, rays) {
+  if (sil) { ctx.fill(path); return; }
+  ctx.fillStyle = fill; ctx.fill(path);
+  if (rays) {
+    ctx.save(); ctx.clip(path); ctx.strokeStyle = hexA(stroke, .3); ctx.lineWidth = 1.2; ctx.beginPath();
+    const [ox, oy, a0, a1, n] = rays;
+    for (let i = 0; i <= n; i++) { const a = a0 + (a1 - a0) * i / n; ctx.moveTo(ox, oy); ctx.lineTo(ox + Math.cos(a) * 140, oy + Math.sin(a) * 140); }
+    ctx.stroke(); ctx.restore();
+  }
+  ctx.strokeStyle = stroke; ctx.lineWidth = 1.5; ctx.stroke(path);
+}
+
+function drawTail(ctx, g, B, s, A, sil) {
+  const E = ELEMENTS[g.el], E2 = ELEMENTS[g.el2], T = TAILS[g.tail];
+  ctx.save(); ctx.translate(-B.rx + 3, 0); ctx.rotate(A.sway);
+  ctx.scale(s * (g.tail === 'lua' ? 1 + .07 * A.wave : 1), s * (1 + .05 * A.wave));
+  if (sil || !drawArt(ctx, 'tail.' + g.tail))
+    fin(ctx, P(T.d), hexA(E2.fin, g.tail === 'lua' ? .8 : .95), E.dark, sil, [4, 0, Math.PI - 1, Math.PI + 1, 9]);
+  ctx.restore();
+}
+
+function drawDorsal(ctx, g, B, s, A, sil) {
+  const D = DORSALS[g.dorsal]; if (!D.d) return;
+  const E = ELEMENTS[g.el], E2 = ELEMENTS[g.el2];
+  const fill = hexA(E2.fin, g.dorsal === 'lua' ? .8 : .95);
+  ctx.save(); ctx.translate(-B.rx * .05, -B.ry * .8); ctx.scale(s, s * (1 + A.flap));
+  if (sil || !drawArt(ctx, 'dorsal.' + g.dorsal)) fin(ctx, P(D.d), fill, E.dark, sil, [10, 4, -Math.PI + .15, -Math.PI / 2 + .35, 6]);
+  ctx.restore();
+  // vây hậu môn: cùng kiểu, nhỏ hơn, lật xuống bụng
+  ctx.save(); ctx.translate(-B.rx * .3, B.ry * .8); ctx.scale(s * .55, -s * .5 * (1 + A.flap));
+  if (sil || !drawArt(ctx, 'dorsal.' + g.dorsal)) fin(ctx, P(D.d), fill, E.dark, sil, [10, 4, -Math.PI + .15, -Math.PI / 2 + .35, 4]);
+  ctx.restore();
+}
+
+function drawPect(ctx, g, B, s, A, sil) {
+  const E = ELEMENTS[g.el], E2 = ELEMENTS[g.el2], F = PECTS[g.pect];
+  ctx.save(); ctx.translate(B.rx * .12, B.ry * .22); ctx.rotate(A.pflap); ctx.scale(s * .9, s * .9);
+  if (sil || !drawArt(ctx, 'pect.' + g.pect)) {
+    if (g.pect === 'canh') fin(ctx, P(F.d), hexA(E2.light, .55), E2.dark, sil, [2, 2, Math.PI * .85, Math.PI * 1.15, 5]);
+    else fin(ctx, P(F.d), hexA(E2.fin, .95), E.dark, sil, [0, 0, Math.PI * .55, Math.PI * .9, 4]);
+  }
+  ctx.restore();
+}
+
+function drawPattern(ctx, g, B, s) {
+  const { rx, ry } = B, E = ELEMENTS[g.el], E2 = ELEMENTS[g.el2];
+  const col = g.el === g.el2 ? E.dark : E2.base, R = rng(g.seed);
+  switch (g.pattern) {
+    case 'soc':
+      ctx.fillStyle = hexA(col, .75);
+      for (const cx of [.32, -.08, -.48]) {
+        const x = cx * rx, w = rx * .13;
+        ctx.beginPath(); ctx.moveTo(x - w / 2, -ry);
+        ctx.quadraticCurveTo(x - w, 0, x - w / 2, ry); ctx.lineTo(x + w / 2, ry);
+        ctx.quadraticCurveTo(x, 0, x + w / 2, -ry); ctx.fill();
+      }
+      break;
+    case 'cham':
+      ctx.fillStyle = hexA(col, .8);
+      for (let i = 0; i < 16; i++) {
+        ctx.beginPath();
+        ctx.arc(-rx * .85 + R() * rx * 1.4, -ry * .85 + R() * ry * 1.5, (2.5 + R() * 4) * s, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      break;
+    case 'vay': {
+      ctx.strokeStyle = hexA(E.dark, .4); ctx.lineWidth = 1.2;
+      const st = 9 * s;
+      for (let y = -ry, row = 0; y < ry; y += st * .8, row++)
+        for (let x = -rx + (row % 2) * st / 2; x < rx * .35; x += st) {
+          ctx.beginPath(); ctx.arc(x, y, st * .6, Math.PI / 2, Math.PI * 1.5); ctx.stroke();
+        }
+      break;
+    }
+    case 'van':
+      ctx.fillStyle = hexA(col, .7);
+      for (let i = 0; i < 6; i++) {
+        ctx.beginPath();
+        ctx.ellipse(-rx * .8 + R() * rx * 1.3, -ry * .8 + R() * ry * 1.5, (9 + R() * 12) * s, (5 + R() * 9) * s, R() * 3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      break;
+  }
+}
+
+function dot(ctx, x, y, r, fill, stroke) {
+  ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+  if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+  if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1.4; ctx.stroke(); }
+}
+function star(ctx, r, fill) {
+  ctx.beginPath();
+  for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .45 : r; ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); }
+  ctx.closePath(); ctx.fillStyle = fill; ctx.fill();
+}
+
+function drawEye(ctx, g, B, blink) {
+  const E = ELEMENTS[g.el], E2 = ELEMENTS[g.el2];
+  const r = clamp(B.ry * .2, 5.5, 11);
+  ctx.save(); ctx.translate(B.rx * .58, -B.ry * .16); ctx.scale(1, blink);
+  if (drawArt(ctx, 'eye.' + g.eye)) { ctx.restore(); return; }
+  switch (g.eye) {
+    case 'tron':
+      dot(ctx, 0, 0, r, '#fff', E.dark); dot(ctx, r * .18, 0, r * .55, '#111'); dot(ctx, r * .32, -r * .25, r * .18, '#fff');
+      break;
+    case 'to': {
+      const R = r * 1.35;
+      dot(ctx, 0, 0, R, '#fff', E.dark); dot(ctx, R * .15, 0, R * .7, E2.dark); dot(ctx, R * .2, 0, R * .4, '#111');
+      dot(ctx, R * .35, -R * .3, R * .2, '#fff'); dot(ctx, 0, R * .3, R * .1, '#fff');
+      break;
+    }
+    case 'luom':
+      dot(ctx, 0, 0, r, '#fff', E.dark); dot(ctx, r * .25, r * .1, r * .5, '#111');
+      ctx.save(); ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.clip();
+      ctx.fillStyle = E.base; ctx.beginPath();
+      ctx.moveTo(-r * 1.2, -r * 1.3); ctx.lineTo(r * 1.2, -r * 1.3); ctx.lineTo(r * 1.2, -r * .05); ctx.lineTo(-r * 1.2, -r * .6);
+      ctx.fill(); ctx.restore();
+      ctx.strokeStyle = E.dark; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(-r * 1.1, -r * .62); ctx.lineTo(r * 1.15, -r * .04); ctx.stroke();
+      break;
+    case 'sao':
+      dot(ctx, 0, 0, r, '#fff', E.dark); dot(ctx, r * .12, 0, r * .75, '#1b1b2f');
+      ctx.translate(r * .12, 0); star(ctx, r * .55, '#ffe14d');
+      break;
+  }
+  ctx.restore();
+}
+
+function anim(g, t, still) {
+  const ph = (g.seed % 1000) / 159;
+  if (still) return { sway: .05, wave: 0, flap: 0, pflap: .1, blink: 1 };
+  const bt = (t + ph * 3) % 4.2;
+  return {
+    sway: Math.sin(t * 5 + ph) * .22,
+    wave: Math.sin(t * 5 + ph + 1),
+    flap: Math.sin(t * 3 + ph) * .06,
+    pflap: Math.sin(t * 6 + ph) * .3,
+    blink: bt < .14 ? .12 : 1,
+  };
+}
+
+function drawFish(ctx, g, t, o = {}) {
+  const B = BODIES[g.body], E = ELEMENTS[g.el];
+  const { rx, ry } = B, s = clamp(ry / 45, .65, 1.35);
+  const A = anim(g, t, o.still), body = bodyPath(B), tier = rarityOf(g);
+
+  // viền phát sáng theo độ hiếm: vẽ bóng toàn thân trước
+  if (o.glow !== false && RARITY[tier].glow) {
+    ctx.save();
+    ctx.shadowColor = RARITY[tier].glow; ctx.shadowBlur = (o.glowBlur || 14) * (.75 + .25 * Math.sin(t * 3));
+    ctx.fillStyle = RARITY[tier].glow;
+    drawTail(ctx, g, B, s, A, true); drawDorsal(ctx, g, B, s, A, true); ctx.fill(body);
+    ctx.restore();
+  }
+
+  drawTail(ctx, g, B, s, A);
+  drawDorsal(ctx, g, B, s, A);
+
+  if (!drawArt(ctx, 'body.' + g.body)) {
+    const gr = ctx.createLinearGradient(0, -ry, 0, ry);
+    gr.addColorStop(0, E.dark); gr.addColorStop(.42, E.base); gr.addColorStop(1, E.light);
+    ctx.fillStyle = gr; ctx.fill(body);
+    ctx.save(); ctx.clip(body);
+    drawPattern(ctx, g, B, s);
+    const hl = ctx.createRadialGradient(rx * .3, -ry * .45, 2, rx * .3, -ry * .45, ry * .9);
+    hl.addColorStop(0, 'rgba(255,255,255,.45)'); hl.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = hl; ctx.fillRect(-rx, -ry, rx * 2, ry * 2);
+    ctx.restore();
+    ctx.strokeStyle = E.dark; ctx.lineWidth = 2; ctx.stroke(body);
+    // mang
+    ctx.strokeStyle = hexA(E.dark, .5); ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.arc(rx * .62, 0, ry * .62, Math.PI * .78, Math.PI * 1.22); ctx.stroke();
+    // miệng
+    ctx.strokeStyle = E.dark; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.arc(rx * .86, ry * .1, ry * .09, .3, 1.5); ctx.stroke();
+  }
+
+  drawPect(ctx, g, B, s, A);
+  drawEye(ctx, g, B, A.blink);
+}
+
+// vẽ cá vừa khung canvas
+function fitDraw(cv, g, t, o = {}) {
+  const ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+  const B = BODIES[g.body], s = clamp(B.ry / 45, .65, 1.35);
+  const tl = TAILS[g.tail].len * s;
+  // vây lưng nhô lên trên thân tới ~60 đơn vị, vây bụng ~25
+  const top = B.ry * .8 + (DORSALS[g.dorsal].d ? 60 * s : 0), bot = B.ry + 25 * s;
+  const w = B.rx * 2 + tl, h = top + bot;
+  const sc = Math.min(W / (w + 16), H / (h + 16)) * (o.zoom || 1);
+  ctx.save(); ctx.translate(W / 2 + tl * sc / 2, H / 2 + (top - bot) / 2 * sc); ctx.scale(sc, sc);
+  drawFish(ctx, g, t, o);
+  ctx.restore();
+}
+
+// ---------------------------------------------------------------- hồ cá
+const tank = $('tank'), tctx = tank.getContext('2d');
+const TW = tank.width, TH = tank.height, MAX_FISH = 16;
+let fishes = [], selected = [], particles = [];
+
+class TankFish {
+  constructor(g, x, y, born) {
+    this.g = g; this.x = x ?? rand(100, TW - 100); this.y = y ?? rand(80, TH - 120);
+    this.vx = rand(-20, 20); this.vy = 0; this.face = this.vx >= 0 ? 1 : -1;
+    this.sc = rand(.5, .62); this.age = born ? 0 : 99; this.newTarget();
+  }
+  newTarget() { this.tx = rand(90, TW - 90); this.ty = rand(70, TH - 120); this.speed = rand(30, 65); }
+  update(dt) {
+    this.age += dt;
+    const dx = this.tx - this.x, dy = this.ty - this.y, d = Math.hypot(dx, dy) || 1;
+    if (d < 24 || Math.random() < dt * .05) this.newTarget();
+    this.vx += (dx / d * this.speed - this.vx) * dt * 1.2;
+    this.vy += (dy / d * this.speed * .6 - this.vy) * dt * 1.2;
+    this.x += this.vx * dt; this.y += this.vy * dt;
+    const tf = this.vx >= 0 ? 1 : -1;
+    this.face += (tf - this.face) * Math.min(1, dt * 5);
+  }
+  get scale() { return this.sc * (this.age < 1.5 ? .3 + .7 * this.age / 1.5 : 1); }
+  hit(px, py) {
+    const B = BODIES[this.g.body], sc = this.scale;
+    const lx = (px - this.x) / sc * Math.sign(this.face), ly = (py - this.y) / sc;
+    return (lx / (B.rx + 20)) ** 2 + (ly / (B.ry + 12)) ** 2 < 1.15;
+  }
+}
+
+function drawWater(t) {
+  const c = tctx;
+  const gr = c.createLinearGradient(0, 0, 0, TH);
+  gr.addColorStop(0, '#1b7fa8'); gr.addColorStop(.6, '#0b4a6b'); gr.addColorStop(1, '#06304a');
+  c.fillStyle = gr; c.fillRect(0, 0, TW, TH);
+  // tia sáng
+  c.save(); c.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 5; i++) {
+    const x = (i * 210 + Math.sin(t * .2 + i) * 40) % (TW + 200) - 100;
+    c.fillStyle = 'rgba(160,230,255,.05)';
+    c.beginPath(); c.moveTo(x, 0); c.lineTo(x + 70, 0); c.lineTo(x + 190, TH); c.lineTo(x + 60, TH); c.fill();
+  }
+  c.restore();
+  // cát
+  c.fillStyle = '#c9a46a';
+  c.beginPath(); c.moveTo(0, TH);
+  for (let x = 0; x <= TW; x += 30) c.lineTo(x, TH - 46 - Math.sin(x * .013) * 10);
+  c.lineTo(TW, TH); c.fill();
+  // rong
+  for (let i = 0; i < 9; i++) {
+    const bx = 40 + i * 105 + (i % 2) * 30, hgt = 90 + (i * 37) % 80;
+    c.strokeStyle = i % 2 ? '#2e8b57' : '#3cb371'; c.lineWidth = 7; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(bx, TH - 40);
+    const sw = Math.sin(t * 1.3 + i) * 14;
+    c.quadraticCurveTo(bx + sw, TH - 40 - hgt * .5, bx + sw * 1.6, TH - 40 - hgt);
+    c.stroke();
+  }
+}
+
+function spawnHearts(x, y) {
+  for (let i = 0; i < 8; i++) particles.push({ kind: 'heart', x: x + rand(-30, 30), y: y + rand(-10, 10), vy: rand(-50, -25), life: 1.6 });
+}
+
+function tankLoop(now) {
+  const t = now / 1000, dt = Math.min(.05, t - (tankLoop.last || t)); tankLoop.last = t;
+  drawWater(t);
+  if (Math.random() < dt * 6) particles.push({ kind: 'bubble', x: rand(20, TW - 20), y: TH - 50, vy: rand(-60, -30), r: rand(2, 5), life: 9 });
+
+  for (const f of fishes) {
+    f.update(dt);
+    const c = tctx, sc = f.scale, B = BODIES[f.g.body];
+    c.save(); c.translate(f.x, f.y);
+    if (selected.includes(f)) {
+      c.setLineDash([6, 5]); c.strokeStyle = '#fff'; c.lineWidth = 2;
+      c.beginPath(); c.ellipse(0, 0, (B.rx + 40) * sc, (B.ry + 26) * sc, 0, 0, Math.PI * 2); c.stroke(); c.setLineDash([]);
+      c.fillStyle = '#fff'; c.font = 'bold 12px Segoe UI'; c.textAlign = 'center';
+      c.fillText(nameOf(f.g), 0, -(B.ry + 34) * sc);
+    }
+    const tilt = Math.atan2(f.vy, Math.abs(f.vx) + 1) * .4 * Math.sign(f.face);
+    c.rotate(tilt); c.scale(f.face * sc, sc);
+    drawFish(c, f.g, t, { glowBlur: 12 });
+    c.restore();
+  }
+
+  particles = particles.filter(p => (p.life -= dt) > 0);
+  for (const p of particles) {
+    p.y += p.vy * dt;
+    if (p.kind === 'bubble') {
+      p.x += Math.sin(p.y * .05) * .3;
+      tctx.strokeStyle = 'rgba(220,245,255,.6)'; tctx.lineWidth = 1.2;
+      tctx.beginPath(); tctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); tctx.stroke();
+    } else {
+      tctx.globalAlpha = Math.min(1, p.life); tctx.font = '18px Segoe UI'; tctx.textAlign = 'center';
+      tctx.fillText('💗', p.x, p.y); tctx.globalAlpha = 1;
+    }
+  }
+  requestAnimationFrame(tankLoop);
+}
+
+function tankPoint(e) {
+  const r = tank.getBoundingClientRect();
+  return [(e.clientX - r.left) * TW / r.width, (e.clientY - r.top) * TH / r.height];
+}
+tank.addEventListener('click', e => {
+  const [x, y] = tankPoint(e);
+  const f = [...fishes].reverse().find(f => f.hit(x, y));
+  if (!f) { selected = []; } else if (selected.includes(f)) { selected = selected.filter(s => s !== f); }
+  else { selected.push(f); if (selected.length > 2) selected.shift(); }
+  updateSelInfo();
+});
+
+function updateSelInfo() {
+  $('selInfo').innerHTML = selected.length
+    ? selected.map(f => `<b style="color:${RARITY[rarityOf(f.g)].color}">${nameOf(f.g)}</b>`).join(' + ')
+    : `Trong hồ: ${fishes.length}/${MAX_FISH} cá. Chưa chọn con nào.`;
+  $('breedBtn').disabled = selected.length !== 2;
+  $('editBtn').disabled = selected.length === 0;
+  $('releaseBtn').disabled = selected.length === 0;
+}
+
+function saveTank() { localStorage.setItem('fishLab.tank', JSON.stringify(fishes.map(f => f.g))); }
+function addFish(g, x, y, born) {
+  if (fishes.length >= MAX_FISH) { toast(`Hồ đầy (${MAX_FISH} cá). Thả bớt cá về biển nhé.`); return null; }
+  const f = new TankFish({ ...g }, x, y, born); fishes.push(f); saveTank(); updateSelInfo(); return f;
+}
+
+$('breedBtn').onclick = () => {
+  const [a, b] = selected;
+  const { genes, mutated } = breed(a.g, b.g);
+  const f = addFish(genes, (a.x + b.x) / 2, (a.y + b.y) / 2, true);
+  if (!f) return;
+  spawnHearts(f.x, f.y);
+  const tier = rarityOf(genes);
+  toast(`Cá con: ${nameOf(genes)} — ${RARITY[tier].name}${mutated ? ` · đột biến ${mutated} bộ phận!` : ''}`);
+  cur = { ...genes }; renderEditor();
+};
+$('editBtn').onclick = () => { cur = { ...selected[selected.length - 1].g }; renderEditor(); };
+$('releaseBtn').onclick = () => {
+  fishes = fishes.filter(f => !selected.includes(f)); selected = []; saveTank(); updateSelInfo();
+};
+
+// ---------------------------------------------------------------- xưởng (editor)
+let cur;
+function renderEditor() {
+  localStorage.setItem('fishLab.editor', JSON.stringify(cur));
+  const tier = rarityOf(cur);
+  $('fishName').textContent = nameOf(cur);
+  $('rarity').innerHTML = `<span style="color:${RARITY[tier].color}">${'★'.repeat(tier)}<span style="opacity:.25">${'★'.repeat(5 - tier)}</span> ${RARITY[tier].name}</span>`
+    + (cur.mut ? ` <span style="opacity:.7">· mang ${cur.mut} gen đột biến</span>` : '');
+
+  const host = $('slots'); host.innerHTML = '';
+  for (const [key, label] of [['el', 'Hệ chính (thân)'], ['el2', 'Hệ phụ (vây, hoa văn)']]) {
+    const div = document.createElement('div'); div.className = 'slot';
+    div.innerHTML = `<h4>${label}</h4><div class="opts"></div>`;
+    for (const [id, E] of Object.entries(ELEMENTS)) {
+      const b = document.createElement('div');
+      b.className = 'sw' + (cur[key] === id ? ' on' : '');
+      b.style.background = `linear-gradient(${E.light},${E.base} 55%,${E.dark})`;
+      b.textContent = E.name; b.title = E.name;
+      b.onclick = () => { cur[key] = id; renderEditor(); };
+      div.lastChild.appendChild(b);
+    }
+    host.appendChild(div);
+  }
+  for (const s of SLOTS) {
+    const div = document.createElement('div'); div.className = 'slot';
+    div.innerHTML = `<h4>${s.label}</h4><div class="opts"></div>`;
+    for (const [id, o] of Object.entries(s.opts)) {
+      const b = document.createElement('div');
+      b.className = 'opt' + (cur[s.key] === id ? ' on' : '');
+      const cv = document.createElement('canvas'); cv.width = 124; cv.height = 80;
+      fitDraw(cv, { ...cur, [s.key]: id }, .8, { still: true, glow: false });
+      b.appendChild(cv);
+      b.insertAdjacentHTML('beforeend', `${o.name}<div class="r">${'★'.repeat(o.r)}</div>`);
+      b.onclick = () => { cur[s.key] = id; cur.mut = 0; renderEditor(); };
+      div.lastChild.appendChild(b);
+    }
+    host.appendChild(div);
+  }
+}
+function previewLoop(now) {
+  fitDraw($('preview'), cur, now / 1000, { glowBlur: 20 });
+  requestAnimationFrame(previewLoop);
+}
+$('randBtn').onclick = () => { cur = randomGenes(); renderEditor(); };
+$('addBtn').onclick = () => { const f = addFish(cur, null, null, true); if (f) toast(`Đã thả ${nameOf(cur)} vào hồ`); };
+
+// ---------------------------------------------------------------- khởi động
+function valid(g) { return g && SLOTS.every(s => s.opts[g[s.key]]) && ELEMENTS[g.el] && ELEMENTS[g.el2]; }
+try {
+  const saved = JSON.parse(localStorage.getItem('fishLab.tank') || 'null');
+  if (Array.isArray(saved)) saved.filter(valid).forEach(g => fishes.push(new TankFish(g)));
+  const e = JSON.parse(localStorage.getItem('fishLab.editor') || 'null');
+  if (valid(e)) cur = e;
+} catch (err) { /* dữ liệu cũ hỏng: bỏ qua */ }
+if (!fishes.length) for (let i = 0; i < 6; i++) fishes.push(new TankFish(randomGenes()));
+if (!cur) cur = randomGenes();
+saveTank(); updateSelInfo(); renderEditor();
+requestAnimationFrame(tankLoop); requestAnimationFrame(previewLoop);
+</script>
+</body>
+</html>

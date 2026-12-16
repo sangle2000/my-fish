@@ -3,3 +3,36 @@ __pycache__/
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Raw Unity dump & intermediate/unused extraction outputs
+Game assets/
+asset-catalog/
+tools/remaster_src/
+tools/extract_asset_catalog.py
+
+# Ignore extracted-assets not referenced by the game (index.html)
+extracted-assets/previews/
+extracted-assets/manifest.json
+extracted-assets/README.md
+extracted-assets/ca-giong/parts/
+extracted-assets/ca-giong/breed-ingredients/
+extracted-assets/ca-giong/pet-icons/
+extracted-assets/ca-giong/assembled/Fish53_pirate_shark_parts/
+extracted-assets/ca-giong/cards/fish_FW1.png
+extracted-assets/ca-giong/cards/fish_sardine.png
+extracted-assets/ngu-chien/equipped-tiers/
+extracted-assets/ngu-chien/assembled/*_classic_*.png
+extracted-assets/ngu-chien/assembled/*_water_basic.png
+extracted-assets/ngu-chien/assembled/*_fire_basic.png
+extracted-assets/ngu-chien/assembled/*_hd.png
+extracted-assets/ngu-chien/paperdoll/rig.json
+extracted-assets/trang-bi/wearable/helmet/
+extracted-assets/trang-bi/wearable/plackart/
+extracted-assets/trang-bi/wearable/weapon/
+extracted-assets/trang-bi/icons/helmet/Helmet3_0_1_1.png
+extracted-assets/trang-bi/icons/jadeseal/JadeSeal-BK.png
+extracted-assets/boss-quai/BossHoangKim.png
+extracted-assets/boss-quai/HacLan_F2_B3.png
+extracted-assets/boss-quai/HacLan_F2_B4.png
+extracted-assets/boss-quai/HacLan_F3_B2.png
+extracted-assets/boss-quai/Mermaid.png

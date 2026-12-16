@@ -158,6 +158,55 @@
   .toast{background:#062f4bee;color:#fff;border:2px solid #4dd0e1;padding:8px 18px;border-radius:22px;font-size:14px;font-weight:bold;animation:tin .25s ease-out;white-space:nowrap}
   .toast.gold{border-color:#ffd54f;color:#ffe082}
   @keyframes tin{from{opacity:0;transform:translateY(-10px)}}
+
+  /* ---------- equipment, skins, elements ---------- */
+  .eic{width:15px;height:15px;vertical-align:-3px;margin-right:2px;object-fit:contain}
+  .rar1{border-color:#b0bec5!important}.rar2{border-color:#43a047!important;box-shadow:0 0 8px #66bb6a33}
+  .rar3{border-color:#f9a825!important;box-shadow:0 0 9px #ffca2844}.rar4{border-color:#ab47bc!important;box-shadow:0 0 10px #ba68c855}
+  .rar5{border-color:#e53935!important;box-shadow:0 0 12px #ff525266}
+  .rtag{font-size:10px;font-weight:900;padding:1px 6px;border-radius:8px;color:#fff;display:inline-block}
+  .rtag1{background:#78909c}.rtag2{background:#2e7d32}.rtag3{background:#f57f17}.rtag4{background:#8e24aa}.rtag5{background:#c62828}
+  .pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;align-items:center}
+  .pill{padding:5px 11px;border-radius:16px;background:#fff;border:2px solid #b3e5fc;color:#0b4a66;font-size:12px;font-weight:bold;cursor:pointer}
+  .pill.on{background:#00838f;border-color:#00606b;color:#fff}
+  .eqstrip{display:flex;gap:3px;justify-content:center;flex-wrap:wrap;margin:2px 0}
+  .eqstrip img{width:22px;height:22px;border-radius:5px;border:1.5px solid #b3e5fc;background:#f3fbff;object-fit:contain}
+  .wprev{position:relative;width:128px;height:86px;display:flex;align-items:center;justify-content:center;margin:0 auto}
+  .wprev img.wing{position:absolute;left:4px;top:4px;max-width:64px;max-height:58px;opacity:.92;pointer-events:none;z-index:0}
+  .wprev img.body{position:relative;max-width:104px;max-height:80px;object-fit:contain;filter:drop-shadow(0 2px 3px #0004);z-index:1}
+  .pdoll{position:relative;flex:none;pointer-events:none;z-index:1}
+  .pdoll .pd-layer,.pdoll .pd-slot{position:absolute;pointer-events:none;object-fit:contain}
+  .pdoll .pd-layer{inset:0;width:100%;height:100%}
+  .pdoll .pd-slot{transform:translate(-50%,-50%)}
+  .gear-wrap{display:flex;gap:12px;height:100%}
+  .gear-left{width:410px;flex:none;display:flex;flex-direction:column;gap:7px;background:linear-gradient(180deg,#126c94,#073b58);border-radius:14px;padding:10px;border:3px solid #f7ca62;box-shadow:inset 0 0 22px #021a28;color:#fff;overflow-y:auto}
+  .gear-right{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;overflow-y:auto}
+  .gear-title-bar{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(#c67d2e,#7c4610);border:2px solid #ffd54f;border-radius:12px;padding:4px 10px;font-weight:900;font-size:13px;letter-spacing:.3px;text-shadow:0 1px 2px #000a;color:#fff3c4}
+  .gear-arena{display:grid;grid-template-columns:66px 1fr 66px;gap:6px;align-items:center}
+  .gear-top-row,.gear-bot-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .gear-side-col{display:flex;flex-direction:column;gap:6px}
+  .gear-stage{height:166px;border-radius:12px;background:radial-gradient(circle at 50% 45%,#1d8bb8,#062d47 78%);display:flex;align-items:center;justify-content:center;position:relative;border:2px solid #63d8f2;box-shadow:inset 0 0 18px #011420;overflow:hidden}
+  .gear-stage img.wing{position:absolute;left:18px;top:18px;max-width:110px;max-height:92px;pointer-events:none;z-index:0}
+  .gear-stage img.body{position:relative;max-width:180px;max-height:142px;object-fit:contain;filter:drop-shadow(0 4px 8px #0009);z-index:1}
+  .gear-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:26px;height:38px;padding:0;border-radius:8px;background:#021c2ca8;border:1.5px solid #ffd54f;color:#ffd54f;font-size:14px}
+  .gear-nav.l{left:4px}.gear-nav.r{right:4px}
+  .gear-rank{font-size:12px;font-weight:900;color:#ffe082;text-shadow:0 1px 2px #000;text-align:center}
+  .gear-stat-row{display:flex;justify-content:space-around;font-size:11.5px;font-weight:bold;background:#021d2d99;border-radius:8px;padding:4px 6px;border:1px solid #2d8db8}
+  .gslot{position:relative;background:linear-gradient(180deg,#0e4d6c,#072c40);border:2px solid #4fb4d8;border-radius:10px;padding:4px 3px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:62px;justify-content:center;font-size:10px;color:#dff6ff;transition:filter .12s}
+  .gslot:hover{filter:brightness(1.12)}
+  .gslot.on{border-color:#ffd54f!important;box-shadow:0 0 10px #ffd54f88}
+  .gslot img{width:38px;height:38px;object-fit:contain;filter:drop-shadow(0 2px 3px #0008)}
+  .ebadge{position:absolute;top:2px;left:3px;background:linear-gradient(#ffe082,#ff8f00);color:#3b1a00;font-weight:900;font-size:10px;line-height:1.1;padding:1px 4px;border-radius:5px;border:1px solid #fff8e1;box-shadow:0 1px 2px #0008}
+  .gear-inspect{display:flex;align-items:center;gap:6px;background:#032336cc;border:1.5px solid #4fb4d8;border-radius:10px;padding:6px 8px;font-size:11px}
+  .inv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+  .inv-card{position:relative;background:linear-gradient(180deg,#0e4969,#082b40);border:2px solid #4fb4d8;border-radius:10px;padding:6px 5px;color:#eefaff;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
+  .inv-card .ipic{position:relative;width:54px;height:54px;display:flex;align-items:center;justify-content:center;background:#041c2a99;border-radius:8px}
+  .inv-card .ipic img{max-width:46px;max-height:46px;object-fit:contain}
+  .inv-card .nm{font-size:11px;font-weight:bold;line-height:1.15}
+  .inv-card .sm{font-size:10px;color:#bfeaff;opacity:.92}
+  .chests{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+  .chest{background:linear-gradient(135deg,#fff,#e1f5fe);border:2px solid #4dd0e1;border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:12px}
+  .chest.epic{background:linear-gradient(135deg,#fff8e1,#fce4ec);border-color:#ffb300}
 </style>
 </head>
 <body>
@@ -184,6 +233,7 @@
     <div id="leftBtns" class="sidecol">
       <div class="rbtn" data-act="gift"><div class="ic pink"><img src="assets/ui/hud/gift.png" alt=""><span class="badge hidden" id="giftBadge">!</span></div>Quà tặng</div>
       <div class="rbtn" data-act="open" data-m="help"><div class="ic green"><img src="assets/ui/hud/diary.png" alt=""></div>Hướng dẫn</div>
+      <div class="rbtn" data-act="fishLab"><div class="ic blue">🧬</div>Xưởng cá</div>
     </div>
     <div id="rightBtns" class="sidecol">
       <div class="rbtn" data-act="open" data-m="shop"><div class="ic"><img src="assets/ui/shop.png" alt=""></div>Cửa hàng</div>
@@ -224,33 +274,45 @@
 
 <script>
 // ============================================================
-//  DATA — cá cảnh (ảnh trong assets/fish/<id>.png)
+//  DATA — cá cảnh (assets/fish/ + extracted-assets/ca-giong/)
 // ============================================================
-// "from": cặp bố mẹ lai ra loài này. Chỉ "cam" có sẵn từ đầu.
+// "from": cặp bố mẹ lai ra loài này. Chỉ "cam" và "moi" có sẵn từ đầu.
 const SPECIES = {
-  cam:        { name:'Cá Cam Chấm Bi',    rar:1, grow:60,  price:20,   sell:40 },
-  baymau:     { name:'Cá Bảy Màu',        rar:1, grow:80,  price:35,   sell:65,   from:['cam','cam'] },
-  he:         { name:'Cá Hề Hồng',        rar:1, grow:95,  price:45,   sell:85,   from:['cam','baymau'] },
-  hongdo:     { name:'Cá Hồng Đỏ',        rar:2, grow:110, price:60,   sell:110,  from:['baymau','baymau'] },
-  noctim:     { name:'Cá Nóc Tím',        rar:2, grow:120, price:70,   sell:130,  from:['cam','he'] },
-  tre:        { name:'Cá Trê Đốm',        rar:2, grow:130, price:80,   sell:150,  from:['he','hongdo'] },
-  buom:       { name:'Cá Bướm Vàng',      rar:2, grow:150, price:95,   sell:180,  from:['baymau','he'] },
-  thienthan:  { name:'Cá Thiên Thần Ngọc',rar:3, grow:170, price:120,  sell:230,  from:['hongdo','noctim'] },
-  xiem:       { name:'Cá Xiêm Tím',       rar:3, grow:180, price:140,  sell:260,  from:['he','buom'] },
-  mapcon:     { name:'Cá Mập Con',        rar:3, grow:190, price:160,  sell:300,  from:['tre','hongdo'] },
-  uyenuong:   { name:'Cá Uyên Ương',      rar:3, grow:210, price:180,  sell:340,  from:['buom','thienthan'] },
-  muikim:     { name:'Cá Mũi Kim',        rar:3, grow:230, price:200,  sell:380,  from:['mapcon','buom'] },
-  nocsung:    { name:'Cá Nóc Sừng',       rar:4, grow:250, price:240,  sell:450,  from:['noctim','tre'] },
-  bosua:      { name:'Cá Bò Sữa',         rar:4, grow:270, price:280,  sell:520,  from:['mapcon','tre'] },
-  thantiendo: { name:'Cá Thần Tiên Đỏ',   rar:4, grow:290, price:320,  sell:600,  from:['thienthan','xiem'] },
-  huongduong: { name:'Cá Hướng Dương',    rar:4, grow:310, price:360,  sell:680,  from:['uyenuong','hongdo'] },
-  meo:        { name:'Cá Mèo Thần Tài',   rar:5, grow:350, price:500,  sell:900,  from:['huongduong','bosua'] },
-  onglao:     { name:'Cá Ông Lão',        rar:5, grow:370, price:550,  sell:1000, from:['nocsung','muikim'] },
-  mattrang:   { name:'Cá Mặt Trăng',      rar:5, grow:400, price:650,  sell:1200, from:['thantiendo','thienthan'] },
-  danchoi:    { name:'Cá Dân Chơi',       rar:5, grow:450, price:900,  sell:1600, from:['meo','onglao'] },
-  phuonglua:  { name:'Cá Phượng Lửa',     rar:6, grow:600, price:1600, sell:3000, from:['mattrang','danchoi'], glow:'#ff9100' },
+  cam:           { name:'Cá Cam Chấm Bi',    rar:1, grow:60,  price:20,   sell:40 },
+  moi:           { name:'Cá Mòi Xanh',       rar:1, grow:65,  price:25,   sell:48,   src:'extracted-assets/ca-giong/assembled/Fish1_sardine.png' },
+  baymau:        { name:'Cá Bảy Màu',        rar:1, grow:80,  price:35,   sell:65,   from:['cam','cam'] },
+  he:            { name:'Cá Hề Hồng',        rar:1, grow:95,  price:45,   sell:85,   from:['cam','baymau'] },
+  hongdo:        { name:'Cá Hồng Đỏ',        rar:2, grow:110, price:60,   sell:110,  from:['baymau','baymau'] },
+  noctim:        { name:'Cá Nóc Tím',        rar:2, grow:120, price:70,   sell:130,  from:['cam','he'] },
+  tre:           { name:'Cá Trê Đốm',        rar:2, grow:130, price:80,   sell:150,  from:['he','hongdo'] },
+  thienthan_soc: { name:'Cá Thiên Thần Sọc', rar:2, grow:135, price:85,   sell:160,  from:['moi','cam'], src:'extracted-assets/ca-giong/assembled/Fish11_angelfish.png' },
+  buom:          { name:'Cá Bướm Vàng',      rar:2, grow:150, price:95,   sell:180,  from:['baymau','he'] },
+  thienthan:     { name:'Cá Thiên Thần Ngọc',rar:3, grow:170, price:120,  sell:230,  from:['hongdo','noctim'] },
+  heo:           { name:'Cá Heo Y Tá',       rar:3, grow:175, price:130,  sell:245,  from:['moi','baymau'], src:'extracted-assets/ca-giong/cards/fish_dolphin.png' },
+  xiem:          { name:'Cá Xiêm Tím',       rar:3, grow:180, price:140,  sell:260,  from:['he','buom'] },
+  mapcon:        { name:'Cá Mập Con',        rar:3, grow:190, price:160,  sell:300,  from:['tre','hongdo'] },
+  koi:           { name:'Cá Koi Nhật',       rar:3, grow:195, price:165,  sell:310,  from:['moi','hongdo'], src:'extracted-assets/ca-giong/cards/fish_koi.png' },
+  nocbom:        { name:'Cá Nóc Bom',        rar:3, grow:205, price:185,  sell:350,  from:['moi','noctim'], src:'extracted-assets/ca-giong/cards/fish_puffer_bomb.png' },
+  uyenuong:      { name:'Cá Uyên Ương',      rar:3, grow:210, price:180,  sell:340,  from:['buom','thienthan'] },
+  muikim:        { name:'Cá Mũi Kim',        rar:3, grow:230, price:200,  sell:380,  from:['mapcon','buom'] },
+  nocsung:       { name:'Cá Nóc Sừng',       rar:4, grow:250, price:240,  sell:450,  from:['noctim','tre'] },
+  rapper:        { name:'Cá Rapper',         rar:4, grow:260, price:260,  sell:490,  from:['heo','buom'], src:'extracted-assets/ca-giong/cards/fish_rapper.png' },
+  bosua:         { name:'Cá Bò Sữa',         rar:4, grow:270, price:280,  sell:520,  from:['mapcon','tre'] },
+  nhen:          { name:'Cá Người Nhện',     rar:4, grow:280, price:300,  sell:560,  from:['xiem','nocbom'], src:'extracted-assets/ca-giong/cards/fish_spider.png' },
+  thantiendo:    { name:'Cá Thần Tiên Đỏ',   rar:4, grow:290, price:320,  sell:600,  from:['thienthan','xiem'] },
+  ninja:         { name:'Cá Ninja',          rar:4, grow:300, price:340,  sell:640,  from:['koi','mapcon'], src:'extracted-assets/ca-giong/cards/fish_ninja.png' },
+  huongduong:    { name:'Cá Hướng Dương',    rar:4, grow:310, price:360,  sell:680,  from:['uyenuong','hongdo'] },
+  meo:           { name:'Cá Mèo Thần Tài',   rar:5, grow:350, price:500,  sell:900,  from:['huongduong','bosua'] },
+  onglao:        { name:'Cá Ông Lão',        rar:5, grow:370, price:550,  sell:1000, from:['nocsung','muikim'] },
+  satthu:        { name:'Cá Voi Hoàng Gia',  rar:5, grow:380, price:580,  sell:1080, from:['heo','thienthan_soc'], glow:'#ba68c8', src:'extracted-assets/ca-giong/cards/fish_orca.png' },
+  mattrang:      { name:'Cá Mặt Trăng',      rar:5, grow:400, price:650,  sell:1200, from:['thantiendo','thienthan'] },
+  maphaitac:     { name:'Cá Mập Hải Tặc',    rar:5, grow:420, price:720,  sell:1350, from:['mapcon','nocbom'], src:'extracted-assets/ca-giong/cards/fish_pirate_shark.png' },
+  dacvu:         { name:'Cá Đặc Vụ',         rar:5, grow:440, price:820,  sell:1520, from:['ninja','nhen'], src:'extracted-assets/ca-giong/cards/fish_special_agent.png' },
+  danchoi:       { name:'Cá Dân Chơi',       rar:5, grow:450, price:900,  sell:1600, from:['meo','onglao'] },
+  phuonglua:     { name:'Cá Phượng Lửa',     rar:6, grow:600, price:1600, sell:3000, from:['mattrang','danchoi'], glow:'#ff9100' },
+  rongcon:       { name:'Cá Rồng Lửa Con',   rar:6, grow:620, price:1800, sell:3400, from:['maphaitac','dacvu'], glow:'#e040fb', src:'extracted-assets/ca-giong/cards/fish_baby_dragon.png' },
 };
-const fishSrc = id => `assets/fish/${id}.png`;
+const fishSrc = id => SPECIES[id].src || `assets/fish/${id}.png`;
 const IMG = {};
 for (const id in SPECIES) { const im = new Image(); im.src = fishSrc(id); IMG[id] = im; }
 // nền hồ, vết bẩn, tiền rơi
@@ -258,51 +320,208 @@ const FX = {};
 ['dirt_moss1', 'dirt_moss2', 'dirt_moss3', 'dirt_moss4', 'dirt_splat1', 'dirt_splat2', 'dirt_splat3', 'dirt_splat4', 'dirt_puddle',
  'dirt_bubble1', 'dirt_bubble2', 'coin_1', 'coin_3', 'coin_5'].forEach(k => { const im = new Image(); im.src = `assets/fx/${k}.png`; FX[k] = im; });
 const BG_IMG = new Image(); BG_IMG.src = 'assets/bg/tank.jpg';
-const ready = im => im.complete && im.naturalWidth > 0;
+const ready = im => im && im.complete && im.naturalWidth > 0;
+const SP_IMG = {};
+function getSprite(src) {
+  if (!src) return null;
+  if (!SP_IMG[src]) { const im = new Image(); im.src = src; SP_IMG[src] = im; }
+  return SP_IMG[src];
+}
 
-// ---------- ngư chiến / viễn chinh ----------
+// ---------- ngư chiến / trang bị / viễn chinh ----------
 // ---------- ngũ hành ----------
 const ELEM = {
-  kim:  { name:'Kim',  col:'#ffca28', ic:'⚔️' },
-  moc:  { name:'Mộc',  col:'#66bb6a', ic:'🌿' },
-  thuy: { name:'Thủy', col:'#29b6f6', ic:'💧' },
-  hoa:  { name:'Hỏa',  col:'#ff5722', ic:'🔥' },
-  tho:  { name:'Thổ',  col:'#a1887f', ic:'⛰️' },
+  kim:  { name:'Kim',  col:'#ffca28', ic:'⚔️', img:'extracted-assets/ngu-chien/elements/E1_Kim_Metal.png' },
+  moc:  { name:'Mộc',  col:'#66bb6a', ic:'🌿', img:'extracted-assets/ngu-chien/elements/E2_Moc_Wood.png' },
+  thuy: { name:'Thủy', col:'#29b6f6', ic:'💧', img:'extracted-assets/ngu-chien/elements/E3_Thuy_Water.png' },
+  hoa:  { name:'Hỏa',  col:'#ff5722', ic:'🔥', img:'extracted-assets/ngu-chien/elements/E4_Hoa_Fire.png' },
+  tho:  { name:'Thổ',  col:'#a1887f', ic:'⛰️', img:'extracted-assets/ngu-chien/elements/E5_Tho_Earth.png' },
 };
 // Kim khắc Mộc, Mộc khắc Thổ, Thổ khắc Thủy, Thủy khắc Hỏa, Hỏa khắc Kim
 const BEATS = { kim:'moc', moc:'tho', tho:'thuy', thuy:'hoa', hoa:'kim' };
 const ADV_MULT = 1.3;
-const elemTag = el => el ? `<span title="Hệ ${ELEM[el].name}" style="color:${ELEM[el].col};font-weight:900">${ELEM[el].ic} ${ELEM[el].name}</span>` : '';
+const elemTag = el => el ? `<span title="Hệ ${ELEM[el].name}" style="color:${ELEM[el].col};font-weight:900"><img class="eic" src="${ELEM[el].img}" alt="">${ELEM[el].name}</span>` : '';
 
-// "elem": vẽ bằng drawElemFighter(); còn lại dùng drawCreature(shape)
 const WARRIORS = {
-  kim:  { name:'Kim Giáp Ngư',   el:'kim',  elem:true, hp:130, atk:28, def:10, spd:13, skill:{name:'Kim Kiếm Trảm', type:'pierce', mult:1.8}, cost:{gold:300}, lvl:1, desc:'Chém xuyên 50% giáp địch' },
-  moc:  { name:'Mộc Linh Ngư',   el:'moc',  elem:true, hp:150, atk:16, def:12, spd:10, skill:{name:'Hồi Xuân',      type:'heal',   mult:0.28}, cost:{gold:400}, lvl:2, desc:'Hồi 28% máu cả đội' },
-  tho:  { name:'Thạch Giáp Ngư', el:'tho',  elem:true, hp:200, atk:16, def:18, spd:7,  skill:{name:'Địa Chấn',      type:'quake',  mult:1.1}, cost:{gold:450}, lvl:3, desc:'Gây choáng + tạo lá chắn đá' },
-  thuy: { name:'Thủy Tinh Ngư',  el:'thuy', elem:true, hp:140, atk:20, def:10, spd:12, skill:{name:'Đại Hồng Thủy', type:'aoe',    mult:1.0}, cost:{gold:500}, lvl:3, desc:'Sóng nước đánh cả đội địch' },
-  hoa:  { name:'Hỏa Diệm Ngư',   el:'hoa',  elem:true, hp:125, atk:27, def:8,  spd:14, skill:{name:'Liệt Hỏa',      type:'burn',   mult:1.3}, cost:{gold:600}, lvl:4, desc:'Thiêu đốt địch trong 3 lượt' },
-  long: { name:'Thủy Long',      el:'thuy', shape:'dragon', col:'#00897b', col2:'#ffd54f', hp:320, atk:40, def:20, spd:15, skill:{name:'Sóng Thần', type:'aoe', mult:1.4}, cost:{pearl:60}, lvl:8, desc:'Huyền thoại biển sâu' },
+  kim:  { name:'Kim Giáp Ngư',   el:'kim',  fwId:1, elem:true, hp:130, atk:28, def:10, spd:13, skill:{name:'Kim Kiếm Trảm', type:'pierce', mult:1.8}, cost:{gold:300}, lvl:1, desc:'Chém xuyên 50% giáp địch', sprite:'extracted-assets/ngu-chien/assembled/FW1_metal_hd_basic.png', eliteSprite:'extracted-assets/ngu-chien/full/FW1_metal.png' },
+  moc:  { name:'Mộc Linh Ngư',   el:'moc',  fwId:2, elem:true, hp:150, atk:16, def:12, spd:10, skill:{name:'Hồi Xuân',      type:'heal',   mult:0.28}, cost:{gold:400}, lvl:2, desc:'Hồi 28% máu cả đội', sprite:'extracted-assets/ngu-chien/assembled/FW2_wood_hd_basic.png', eliteSprite:'extracted-assets/ngu-chien/full/FW2_wood.png' },
+  tho:  { name:'Thạch Giáp Ngư', el:'tho',  fwId:5, elem:true, hp:200, atk:16, def:18, spd:7,  skill:{name:'Địa Chấn',      type:'quake',  mult:1.1}, cost:{gold:450}, lvl:3, desc:'Gây choáng + tạo lá chắn đá', sprite:'extracted-assets/ngu-chien/assembled/FW5_earth_hd_basic.png', eliteSprite:'extracted-assets/ngu-chien/full/FW5_earth.png' },
+  thuy: { name:'Thủy Tinh Ngư',  el:'thuy', fwId:3, elem:true, hp:140, atk:20, def:10, spd:12, skill:{name:'Đại Hồng Thủy', type:'aoe',    mult:1.0}, cost:{gold:500}, lvl:3, desc:'Sóng nước đánh cả đội địch', sprite:'extracted-assets/ngu-chien/assembled/FW3_water_hd_basic.png', eliteSprite:'extracted-assets/ngu-chien/full/FW3_water.png' },
+  hoa:  { name:'Hỏa Diệm Ngư',   el:'hoa',  fwId:4, elem:true, hp:125, atk:27, def:8,  spd:14, skill:{name:'Liệt Hỏa',      type:'burn',   mult:1.3}, cost:{gold:600}, lvl:4, desc:'Thiêu đốt địch trong 3 lượt', sprite:'extracted-assets/ngu-chien/assembled/FW4_fire_hd_basic.png', eliteSprite:'extracted-assets/ngu-chien/full/FW4_fire.png' },
+  long: { name:'Thủy Long',      el:'thuy', fwId:3, shape:'dragon', col:'#00897b', col2:'#ffd54f', hp:320, atk:40, def:20, spd:15, skill:{name:'Sóng Thần', type:'aoe', mult:1.4}, cost:{pearl:60}, lvl:8, desc:'Huyền thoại biển sâu', sprite:'extracted-assets/ngu-chien/skins/FW3_Dragon1.png' },
+};
+// Layered paper-doll anchors (exact match with extracted-assets/ngu-chien/paperdoll/rig.json)
+const PAPERDOLL_RIG = {
+  1: {
+    canvas:[1294,937], body:'extracted-assets/ngu-chien/paperdoll/FW1_metal_body.png', hand:'extracted-assets/ngu-chien/paperdoll/FW1_metal_hand.png', weaponOverHand:false,
+    starter:{ plackart:'extracted-assets/ngu-chien/paperdoll/starter/FW1_plackart.png', helmet:'extracted-assets/ngu-chien/paperdoll/starter/FW1_helmet.png', weapon:'extracted-assets/ngu-chien/paperdoll/starter/FW1_weapon.png' },
+    starterAnchors:{ plackart:{cx:0.5425,cy:0.5283,boxW:0.3017,boxH:0.4291,rotDeg:-1.72}, helmet:{cx:0.6909,cy:0.4045,boxW:0.3148,boxH:0.4768,rotDeg:-4.58}, weapon:{cx:0.6352,cy:0.7374,boxW:0.4563,boxH:0.0817,rotDeg:12.61} },
+    tierAnchors:{ plackart:{cx:0.5425,cy:0.5363,boxW:0.4978,boxH:0.4978,rotDeg:-1.72}, helmet:{cx:0.6909,cy:0.4045,boxW:0.5626,boxH:0.5626,rotDeg:-4.58}, weapon:{cx:0.6202,cy:0.7334,boxW:0.5384,boxH:0.2,rotDeg:12.61} },
+  },
+  2: {
+    canvas:[1479,1255], body:'extracted-assets/ngu-chien/paperdoll/FW2_wood_body.png', hand:'extracted-assets/ngu-chien/paperdoll/FW2_wood_hand.png', weaponOverHand:true,
+    starter:{ plackart:'extracted-assets/ngu-chien/paperdoll/starter/FW2_plackart.png', helmet:'extracted-assets/ngu-chien/paperdoll/starter/FW2_helmet.png', weapon:'extracted-assets/ngu-chien/paperdoll/starter/FW2_weapon.png' },
+    starterAnchors:{ plackart:{cx:0.4999,cy:0.5579,boxW:0.3418,boxH:0.414,rotDeg:-4.58}, helmet:{cx:0.6973,cy:0.3922,boxW:0.237,boxH:0.2453,rotDeg:-3.44}, weapon:{cx:0.5919,cy:0.7746,boxW:0.1213,boxH:0.2265,rotDeg:-8.02} },
+    tierAnchors:{ plackart:{cx:0.4999,cy:0.5579,boxW:0.5134,boxH:0.5134,rotDeg:-4.58}, helmet:{cx:0.6973,cy:0.3922,boxW:0.3042,boxH:0.3042,rotDeg:-3.44}, weapon:{cx:0.5959,cy:0.7826,boxW:0.1553,boxH:0.2831,rotDeg:-8.02} },
+  },
+  3: {
+    canvas:[1200,1032], body:'extracted-assets/ngu-chien/paperdoll/FW3_water_body.png', hand:'extracted-assets/ngu-chien/paperdoll/FW3_water_hand.png', weaponOverHand:false,
+    starter:{ helmet:'extracted-assets/ngu-chien/paperdoll/starter/FW3_helmet.png', plackart:null, weapon:'extracted-assets/ngu-chien/paperdoll/starter/FW3_weapon.png' },
+    starterAnchors:{ helmet:{cx:0.7333,cy:0.3702,boxW:0.1608,boxH:0.2083,rotDeg:0}, plackart:null, weapon:{cx:0.4013,cy:0.677,boxW:0.5297,boxH:0.2682,rotDeg:168.5} },
+    tierAnchors:{ plackart:{cx:0.505,cy:0.505,boxW:0.34,boxH:0.34,rotDeg:-6}, helmet:{cx:0.695,cy:0.355,boxW:0.27,boxH:0.27,rotDeg:4}, weapon:{cx:0.4263,cy:0.669,boxW:0.6145,boxH:0.22,rotDeg:168.5} },
+  },
+  4: {
+    canvas:[1152,1197], body:'extracted-assets/ngu-chien/paperdoll/FW4_fire_body.png', hand:'extracted-assets/ngu-chien/paperdoll/FW4_fire_hand.png', weaponOverHand:false,
+    starter:{ helmet:null, plackart:null, weapon:'extracted-assets/ngu-chien/paperdoll/starter/FW4_weapon.png' },
+    starterAnchors:{ helmet:null, plackart:null, weapon:{cx:0.3863,cy:0.3718,boxW:0.62,boxH:0.115,rotDeg:-129} },
+    tierAnchors:{ plackart:{cx:0.435,cy:0.568,boxW:0.46,boxH:0.43,rotDeg:0}, helmet:{cx:0.58,cy:0.305,boxW:0.45,boxH:0.38,rotDeg:5}, weapon:{cx:0.4013,cy:0.3838,boxW:0.66,boxH:0.24,rotDeg:-129} },
+  },
+  5: {
+    canvas:[1473,1133], body:'extracted-assets/ngu-chien/paperdoll/FW5_earth_body.png', hand:'extracted-assets/ngu-chien/paperdoll/FW5_earth_hand.png', weaponOverHand:false,
+    starter:{ plackart:'extracted-assets/ngu-chien/paperdoll/starter/FW5_plackart.png', helmet:'extracted-assets/ngu-chien/paperdoll/starter/FW5_helmet.png', weapon:'extracted-assets/ngu-chien/paperdoll/starter/FW5_weapon.png' },
+    starterAnchors:{ plackart:{cx:0.5103,cy:0.5244,boxW:0.3088,boxH:0.5029,rotDeg:0}, helmet:{cx:0.7276,cy:0.2349,boxW:0.2485,boxH:0.2074,rotDeg:2.86}, weapon:{cx:0.6298,cy:0.6374,boxW:0.536,boxH:0.1102,rotDeg:25.78} },
+    tierAnchors:{ plackart:{cx:0.5053,cy:0.5244,boxW:0.6135,boxH:0.6135,rotDeg:0}, helmet:{cx:0.7276,cy:0.2349,boxW:0.3032,boxH:0.3032,rotDeg:2.86}, weapon:{cx:0.6148,cy:0.6274,boxW:0.6218,boxH:0.2,rotDeg:25.78} },
+  },
 };
 // ngư chiến cũ (bản trước) -> hệ tương ứng
 const LEGACY_WARRIOR = { kiem:'kim', noc:'tho', sua:'moc', duoi:'thuy', map:'hoa' };
 const ENEMIES = {
-  cua:       { name:'Cua Đỏ',      el:'tho',  shape:'crab',   col:'#e53935', col2:'#ffcdd2', hp:65, atk:10, def:6, spd:8,  skill:{name:'Kẹp Chặt',  type:'hit',  mult:1.6} },
-  luon:      { name:'Lươn Độc',    el:'thuy', shape:'eel',    col:'#7cb342', col2:'#dcedc8', hp:55, atk:13, def:3, spd:13, skill:{name:'Điện Độc',  type:'stun', mult:1.1} },
-  bach:      { name:'Bạch Tuộc',   el:'moc',  shape:'octo',   col:'#ab47bc', col2:'#e1bee7', hp:80, atk:11, def:6, spd:9,  skill:{name:'Phun Mực',  type:'aoe',  mult:0.7} },
-  nanh:      { name:'Cá Răng Nanh',el:'kim',  shape:'fang',   col:'#37474f', col2:'#ffee58', hp:70, atk:16, def:5, spd:12, skill:{name:'Cắn Dữ',    type:'hit',  mult:1.8} },
-  vua_cua:   { name:'Vua Cua',     el:'tho',  shape:'crab',   col:'#b71c1c', col2:'#ffcdd2', hp:70, atk:11, def:7, spd:9,  skill:{name:'Càng Thép', type:'aoe',  mult:1.0} },
-  xa_tinh:   { name:'Xà Tinh',     el:'thuy', shape:'eel',    col:'#33691e', col2:'#c5e1a5', hp:65, atk:14, def:5, spd:14, skill:{name:'Siết Cổ',   type:'stun', mult:1.4} },
-  kraken:    { name:'Kraken',      el:'moc',  shape:'octo',   col:'#6a1b9a', col2:'#ce93d8', hp:85, atk:13, def:7, spd:10, skill:{name:'Xúc Tu Hủy Diệt', type:'aoe', mult:1.1} },
-  ma_ngu:    { name:'Ma Ngư',      el:'kim',  shape:'fang',   col:'#212121', col2:'#ff1744', hp:75, atk:17, def:6, spd:13, skill:{name:'Hắc Ám Cắn',type:'hit',  mult:2.4} },
-  hai_vuong: { name:'Hải Vương',   el:'hoa',  shape:'dragon', col:'#283593', col2:'#ff5252', hp:85, atk:16, def:8, spd:15, skill:{name:'Thủy Triều Đen', type:'aoe', mult:1.3} },
+  cua:       { name:'Thổ Dân Đá',  el:'tho',  shape:'crab',   col:'#e53935', col2:'#ffcdd2', hp:65, atk:10, def:6, spd:8,  skill:{name:'Kẹp Chặt',       type:'hit',  mult:1.6}, sprite:'extracted-assets/boss-quai/HacLan_F2_B1.png', flipX:true },
+  luon:      { name:'Lươn Độc',    el:'thuy', shape:'eel',    col:'#7cb342', col2:'#dcedc8', hp:55, atk:13, def:3, spd:13, skill:{name:'Điện Độc',       type:'stun', mult:1.1}, sprite:'extracted-assets/boss-quai/HacLan_F1_Snake1.png', flipX:true },
+  bach:      { name:'Mực Hắc Ám',  el:'moc',  shape:'octo',   col:'#ab47bc', col2:'#e1bee7', hp:80, atk:11, def:6, spd:9,  skill:{name:'Phun Mực',       type:'aoe',  mult:0.7}, sprite:'extracted-assets/boss-quai/BossServer_Minion_SE.png', flipX:true },
+  tho_dan:   { name:'Chiến Binh Rìu', el:'hoa', shape:'fang', col:'#ff7043', col2:'#ffe082', hp:72, atk:14, def:5, spd:11, skill:{name:'Búa Hỏa Diệm',   type:'hit',  mult:1.7}, sprite:'extracted-assets/boss-quai/HacLan_F2_B2.png' },
+  pipi_con:  { name:'Tiểu PiPi',   el:'thuy', shape:'octo',   col:'#4fc3f7', col2:'#e1f5fe', hp:74, atk:13, def:6, spd:12, skill:{name:'Khóc Thét',      type:'aoe',  mult:0.85}, sprite:'extracted-assets/boss-quai/BossPiPiBaby.png' },
+  nanh:      { name:'Khủng Long Biển', el:'kim', shape:'fang',col:'#37474f', col2:'#ffee58', hp:70, atk:16, def:5, spd:12, skill:{name:'Cắn Dữ',         type:'hit',  mult:1.8}, sprite:'extracted-assets/boss-quai/HacLan_F3_B1.png' },
+  vua_cua:   { name:'Vua Cua Gai', el:'tho',  shape:'crab',   col:'#b71c1c', col2:'#ffcdd2', hp:70, atk:11, def:7, spd:9,  skill:{name:'Càng Thép',      type:'aoe',  mult:1.0}, sprite:'extracted-assets/boss-quai/Boss1_Crab.png' },
+  xa_tinh:   { name:'Xà Vương',    el:'thuy', shape:'eel',    col:'#33691e', col2:'#c5e1a5', hp:65, atk:14, def:5, spd:14, skill:{name:'Siết Cổ',        type:'stun', mult:1.4}, sprite:'extracted-assets/boss-quai/HacLan_F1_Snake2.png', flipX:true },
+  kraken:    { name:'Thủy Quái PiPi', el:'moc', shape:'octo', col:'#6a1b9a', col2:'#ce93d8', hp:85, atk:13, def:7, spd:10, skill:{name:'Xúc Tu Hủy Diệt',type:'aoe',  mult:1.1}, sprite:'extracted-assets/boss-quai/BossPiPi.png' },
+  ma_ngu:    { name:'Tôm Hùm Chiến', el:'kim', shape:'fang',  col:'#212121', col2:'#ff1744', hp:75, atk:17, def:6, spd:13, skill:{name:'Phủ Việt Trảm',  type:'hit',  mult:2.4}, sprite:'extracted-assets/boss-quai/BossShrimp.png' },
+  hai_vuong: { name:'Hải Vương Leviathan', el:'hoa', shape:'dragon', col:'#283593', col2:'#ff5252', hp:85, atk:16, def:8, spd:15, skill:{name:'Thủy Triều Đen', type:'aoe', mult:1.3}, sprite:'extracted-assets/boss-quai/BossServer_Leviathan.png' },
 };
 const CHAPTERS = [
-  { name:'Rạn San Hô',   lvl:1, bg:['#4fc3f7','#0277bd'], pool:['cua','luon'],        boss:'vua_cua' },
-  { name:'Rừng Tảo Bẹ',  lvl:3, bg:['#4db6ac','#1b5e20'], pool:['luon','bach'],       boss:'xa_tinh' },
-  { name:'Hang Tối',     lvl:5, bg:['#5c6bc0','#1a1040'], pool:['bach','nanh'],       boss:'kraken' },
-  { name:'Vực Thẳm',     lvl:7, bg:['#37474f','#05070d'], pool:['nanh','cua','luon'], boss:'ma_ngu' },
-  { name:'Thủy Cung Cổ', lvl:9, bg:['#26a69a','#0d2a45'], pool:['bach','nanh','luon'],boss:'hai_vuong' },
+  { name:'Rạn San Hô',   lvl:1, bg:['#4fc3f7','#0277bd'], pool:['cua','luon'],              boss:'vua_cua' },
+  { name:'Rừng Tảo Bẹ',  lvl:3, bg:['#4db6ac','#1b5e20'], pool:['luon','bach','tho_dan'],   boss:'xa_tinh' },
+  { name:'Hang Tối',     lvl:5, bg:['#5c6bc0','#1a1040'], pool:['bach','nanh','pipi_con'],  boss:'kraken' },
+  { name:'Vực Thẳm',     lvl:7, bg:['#37474f','#05070d'], pool:['nanh','tho_dan','pipi_con'], boss:'ma_ngu' },
+  { name:'Thủy Cung Cổ', lvl:9, bg:['#26a69a','#0d2a45'], pool:['bach','nanh','luon'],      boss:'hai_vuong' },
 ];
+
+// ---------- trang bị, cánh Ngọc Ấn & skin Ngư Chiến ----------
+const RARITY_META = [null,
+  { name:'Thường',      col:'#78909c', mult:1.0  },
+  { name:'Hiếm',        col:'#43a047', mult:1.35 },
+  { name:'Sử thi',      col:'#f9a825', mult:1.75 },
+  { name:'Huyền thoại', col:'#ab47bc', mult:2.25 },
+  { name:'Thần',        col:'#e53935', mult:3.0  },
+];
+const EQUIP_SLOTS = {
+  helmet:   { name:'Mũ',            typeId:1, prefix:'Helmet',   classSpecific:true,  stats:{ hp:18, def:3 } },
+  plackart: { name:'Giáp',          typeId:2, prefix:'Plackart', classSpecific:true,  stats:{ hp:24, def:4 } },
+  weapon:   { name:'Vũ khí',        typeId:3, prefix:'Weapon',   classSpecific:true,  stats:{ atk:7 } },
+  ring:     { name:'Nhẫn',          typeId:4, prefix:'Ring',     classSpecific:false, stats:{ atk:4, spd:1 } },
+  bracelet: { name:'Vòng tay',      typeId:5, prefix:'Bracelet', classSpecific:false, stats:{ hp:15, atk:3 } },
+  belt:     { name:'Đai',           typeId:6, prefix:'Belt',     classSpecific:false, stats:{ hp:20, def:3 } },
+  necklace: { name:'Dây chuyền',    typeId:6, prefix:'Necklace', classSpecific:false, stats:{ atk:4, spd:2 } },
+  jadeseal: { name:'Cánh Ngọc Ấn',  classSpecific:false },
+  skin:     { name:'Skin',          classSpecific:true },
+};
+const SLOT_KEYS = ['helmet','plackart','weapon','ring','bracelet','belt','necklace','jadeseal','skin'];
+const STANDARD_SLOTS = ['helmet','plackart','weapon','ring','bracelet','belt','necklace'];
+const FW_ELEM_LABEL = { 1:'Kim', 2:'Mộc', 3:'Thủy', 4:'Hỏa', 5:'Thổ' };
+
+const WING_DEFS = {
+  wing_1_5: { name:'Cánh Hỏa Vũ',         rar:3, hp:40,  atk:8,  def:5,  spd:2, cost:{gold:600}, icon:'JadeSeal_1_4.png', sprite:'extracted-assets/trang-bi/wearable/wings/Wing_1_5.png' },
+  wing_2_5: { name:'Cánh Ma Diệm',        rar:4, hp:70,  atk:14, def:8,  spd:3, cost:{pearl:20}, icon:'JadeSeal_2_5.png', sprite:'extracted-assets/trang-bi/wearable/wings/Wing_2_5_5.png' },
+  wing_3_1: { name:'Cánh Tiên Bạch Kim',  rar:4, hp:80,  atk:15, def:9,  spd:4, cost:{pearl:25}, icon:'JadeSeal_1_5.png', sprite:'extracted-assets/trang-bi/wearable/wings/Wing_3_5_1.png' },
+  wing_3_2: { name:'Cánh Tiên Lục Bảo',   rar:4, hp:85,  atk:16, def:10, spd:4, cost:{pearl:28}, icon:'JadeSeal_3_5.png', sprite:'extracted-assets/trang-bi/wearable/wings/Wing_3_5_2.png' },
+  wing_3_3: { name:'Cánh Tiên Hoàng Kim', rar:5, hp:110, atk:22, def:12, spd:5, cost:{pearl:38}, icon:'JadeSeal_3_5.png', sprite:'extracted-assets/trang-bi/wearable/wings/Wing_3_5_3.png' },
+  wing_3_4: { name:'Cánh Tiên Tử Tinh',   rar:5, hp:120, atk:24, def:13, spd:5, cost:{pearl:42}, icon:'JadeSeal_3_5.png', sprite:'extracted-assets/trang-bi/wearable/wings/Wing_3_5_4.png' },
+  wing_3_5: { name:'Cánh Tiên Huyết Phượng', rar:5, hp:140, atk:28, def:15, spd:6, cost:{pearl:50}, icon:'JadeSeal_3_5.png', sprite:'extracted-assets/trang-bi/wearable/wings/Wing_3_5_5.png' },
+};
+const SKIN_DEFS = {
+  Dragon1: { name:'Long Tộc',       rar:4, bonusPct:0.12, cost:{pearl:18}, spriteFor: fw => `extracted-assets/ngu-chien/skins/FW${fw}_Dragon1.png` },
+  Snake1:  { name:'Lân Xà',         rar:5, bonusPct:0.18, cost:{pearl:28}, spriteFor: fw => `extracted-assets/ngu-chien/skins/FW${fw}_Snake1.png` },
+  Tuarua:  { name:'Tua Rua Cổ Đại', rar:4, bonusPct:0.15, cost:{gold:900}, spriteFor: () => 'extracted-assets/ngu-chien/skins/TuaRua.png' },
+};
+
+function equipIcon(it) {
+  if (!it) return '';
+  if (it.slot === 'jadeseal') return `extracted-assets/trang-bi/icons/jadeseal/${WING_DEFS[it.wingId].icon}`;
+  if (it.slot === 'skin') return `extracted-assets/trang-bi/icons/skin/Fishwarrior${it.fw}_${it.skinKey}.png`;
+  const sl = EQUIP_SLOTS[it.slot];
+  return `extracted-assets/trang-bi/icons/${it.slot}/${sl.prefix}${sl.classSpecific ? it.fw : 0}_${it.tier}_${sl.typeId}_${it.rar}.png`;
+}
+function equipRarity(it) {
+  if (it.slot === 'jadeseal') return WING_DEFS[it.wingId].rar;
+  if (it.slot === 'skin') return SKIN_DEFS[it.skinKey].rar;
+  return it.rar;
+}
+const MAX_ENH = 9;
+function equipStats(it) {
+  if (!it) return { hp:0, atk:0, def:0, spd:0 };
+  if (it.slot === 'jadeseal') { const w = WING_DEFS[it.wingId]; return { hp:w.hp, atk:w.atk, def:w.def, spd:w.spd }; }
+  if (it.slot === 'skin') return { hp:0, atk:0, def:0, spd:0, bonusPct:SKIN_DEFS[it.skinKey].bonusPct };
+  const sl = EQUIP_SLOTS[it.slot], enh = it.enh || 0;
+  const m = (1 + 0.45 * (it.tier - 1)) * RARITY_META[it.rar].mult * (1 + enh * 0.12);
+  return {
+    hp:  Math.round((sl.stats.hp  || 0) * m),
+    atk: Math.round((sl.stats.atk || 0) * m),
+    def: Math.round((sl.stats.def || 0) * m),
+    spd: Math.round((sl.stats.spd || 0) * (1 + 0.25 * (it.tier - 1)) * (0.8 + 0.2 * it.rar) * (1 + enh * 0.08)),
+  };
+}
+function equipName(it) {
+  if (it.slot === 'jadeseal') return WING_DEFS[it.wingId].name;
+  if (it.slot === 'skin') return `Skin ${SKIN_DEFS[it.skinKey].name} (${FW_ELEM_LABEL[it.fw]})`;
+  const sl = EQUIP_SLOTS[it.slot];
+  return `${sl.name}${sl.classSpecific ? ' ' + FW_ELEM_LABEL[it.fw] : ''} Bậc ${it.tier}${it.enh ? ' +' + it.enh : ''}`;
+}
+function enhanceCost(it) {
+  if (!it || !STANDARD_SLOTS.includes(it.slot) || (it.enh || 0) >= MAX_ENH) return 0;
+  return Math.round((40 + it.tier * 35) * (1 + (it.enh || 0) * 0.65) * (0.75 + it.rar * 0.25));
+}
+function warriorRank(lvl) {
+  return lvl >= 15 ? 'Đại sư huynh' : lvl >= 10 ? 'Sư huynh' : lvl >= 6 ? 'Đại đệ tử' : lvl >= 3 ? 'Đệ tử' : 'Nhập môn';
+}
+function equipStatStr(it) {
+  const s = equipStats(it), out = [];
+  if (s.hp) out.push(`❤+${s.hp}`);
+  if (s.atk) out.push(`⚔+${s.atk}`);
+  if (s.def) out.push(`🛡+${s.def}`);
+  if (s.spd) out.push(`⚡+${s.spd}`);
+  if (s.bonusPct) out.push(`✨+${Math.round(s.bonusPct * 100)}% chỉ số`);
+  return out.join(' ');
+}
+function equipSellPrice(it) {
+  if (it.slot === 'jadeseal') return WING_DEFS[it.wingId].rar * 60;
+  if (it.slot === 'skin') return SKIN_DEFS[it.skinKey].rar * 80;
+  return (15 + it.tier * 18) * it.rar;
+}
+function equipCost(slot, tier, rar) {
+  const base = (EQUIP_SLOTS[slot].classSpecific ? 45 : 35) * tier * rar;
+  return rar >= 5 ? { pearl: 6 + tier * 3 } : { gold: Math.round(base * (rar >= 4 ? 1.5 : 1)) };
+}
+function makeEquip(spec) { return Object.assign({ id: S.nextId++ }, spec); }
+function rollEquipItem(minTier = 1, maxTier = 5, rarWeights = [40, 32, 18, 8, 2]) {
+  const slot = pick(STANDARD_SLOTS);
+  const tier = Math.floor(rand(minTier, maxTier + 0.999));
+  const tot = rarWeights.reduce((a, b) => a + b, 0);
+  let r = Math.random() * tot, rar = 1;
+  for (let i = 0; i < rarWeights.length; i++) { r -= rarWeights[i]; if (r <= 0) { rar = i + 1; break; } }
+  const fw = EQUIP_SLOTS[slot].classSpecific ? Math.floor(rand(1, 6)) : 0;
+  return makeEquip({ slot, fw, tier, rar });
+}
+function preloadCombatSprites() {
+  Object.values(WARRIORS).forEach(w => { getSprite(w.sprite); if (w.eliteSprite) getSprite(w.eliteSprite); });
+  Object.values(PAPERDOLL_RIG).forEach(r => {
+    getSprite(r.body); getSprite(r.hand);
+    Object.values(r.starter).forEach(s => { if (s) getSprite(s); });
+  });
+  Object.values(ENEMIES).forEach(e => getSprite(e.sprite));
+  Object.values(WING_DEFS).forEach(w => getSprite(w.sprite));
+  for (let fw = 1; fw <= 5; fw++) Object.values(SKIN_DEFS).forEach(sk => getSprite(sk.spriteFor(fw)));
+}
+preloadCombatSprites();
 
 // ============================================================
 //  CONSTANTS & HELPERS
@@ -373,20 +592,64 @@ function sfx(k) {
 //  STATE / SAVE
 // ============================================================
 let S;
+function ensureWarriorTankPos(w, idx = 0) {
+  if (w.x == null || w.y == null) {
+    w.x = clamp(180 + (idx % 6) * 180, 120, CW - 120);
+    w.y = 210 + (idx % 2) * 155;
+  }
+  if (w.vx == null) w.vx = 0;
+  if (w.vy == null) w.vy = 0;
+  if (w.dir == null) w.dir = idx % 2 ? -1 : 1;
+  if (w.ph == null) w.ph = (idx * 1.37) % TAU;
+}
+function ensureShowcaseSandbox() {
+  if (!S.equips) S.equips = [];
+  if (!S.showcaseUnlockedV1) {
+    S.showcaseUnlockedV1 = true;
+    S.starterEqGiven = true;
+    S.gold = Math.max(S.gold || 0, 50000);
+    S.pearl = Math.max(S.pearl || 0, 200);
+    Object.keys(WARRIORS).forEach(t => {
+      if (!S.warriors.some(w => w.t === t)) {
+        const team = S.warriors.filter(x => x.team).length < MAX_TEAM;
+        S.warriors.push({ id: S.nextId++, t, lvl: 1, xp: 0, team, eq: {} });
+      }
+    });
+    const sig = it => `${it.slot}|${it.fw || 0}|${it.tier || 0}|${it.rar || 0}|${it.wingId || ''}|${it.skinKey || ''}`;
+    const have = new Set();
+    S.equips.forEach(it => have.add(sig(it)));
+    S.warriors.forEach(w => Object.values(w.eq || {}).forEach(it => { if (it) have.add(sig(it)); }));
+    const pushIfNew = spec => { const it = makeEquip(spec); if (!have.has(sig(it))) { have.add(sig(it)); S.equips.push(it); } };
+    ['helmet', 'plackart', 'weapon'].forEach(slot => {
+      for (let fw = 1; fw <= 5; fw++) for (let tier = 1; tier <= 5; tier++) pushIfNew({ slot, fw, tier, rar: tier });
+    });
+    ['ring', 'bracelet', 'belt', 'necklace'].forEach(slot => {
+      for (let tier = 1; tier <= 5; tier++) pushIfNew({ slot, fw: 0, tier, rar: tier });
+    });
+    Object.keys(WING_DEFS).forEach(wingId => pushIfNew({ slot: 'jadeseal', fw: 0, wingId }));
+    for (let fw = 1; fw <= 5; fw++) Object.keys(SKIN_DEFS).forEach(skinKey => pushIfNew({ slot: 'skin', fw, skinKey }));
+  }
+  S.warriors.forEach((w, i) => ensureWarriorTankPos(w, i));
+}
 function newGame() {
-  S = { v: 2, gold: 150, pearl: 0, food: 40, lvl: 1, xp: 0, cap: 8, dirt: 0, fish: [], bag: {}, warriors: [], breeds: [],
-        progress: 0, disc: { cam: true }, recipes: {}, nextId: 1, giftAt: 0, time: Date.now(),
+  S = { v: 2, gold: 50000, pearl: 200, food: 40, lvl: 1, xp: 0, cap: 8, dirt: 0, fish: [], bag: {}, warriors: [], equips: [], breeds: [],
+        progress: 0, disc: { cam: true, moi: true }, recipes: {}, nextId: 1, giftAt: 0, time: Date.now(),
         name: 'Chủ hồ', ava: null, mute: false, st: { sold: 0, wins: 0, bred: 0 }, coins: [] };
   addFish('cam', 50); addFish('cam', 38);
-  S.warriors.push({ id: S.nextId++, t: 'kim', lvl: 1, xp: 0, team: true });
+  S.warriors.push({ id: S.nextId++, t: 'kim', lvl: 1, xp: 0, team: true, eq: {} });
+  ensureShowcaseSandbox();
 }
 function migrate() {
   if (!S.name) S.name = 'Chủ hồ';
   if (!S.st) S.st = { sold: 0, wins: 0, bred: 0 };
   if (!S.coins) S.coins = [];
+  if (!S.equips) S.equips = [];
+  if (!S.disc) S.disc = { cam: true };
+  S.disc.moi = true;
   if (S.ava && !S.disc[S.ava]) S.ava = null;
-  S.warriors.forEach(w => { if (LEGACY_WARRIOR[w.t]) w.t = LEGACY_WARRIOR[w.t]; });
+  S.warriors.forEach(w => { if (LEGACY_WARRIOR[w.t]) w.t = LEGACY_WARRIOR[w.t]; if (!w.eq) w.eq = {}; });
   S.warriors = S.warriors.filter(w => WARRIORS[w.t]);
+  ensureShowcaseSandbox();
 }
 function save() { S.time = Date.now(); try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) {} }
 function load() {
@@ -487,6 +750,7 @@ function updateTank(dt) {
       if (f.coinT <= 0) { f.coinT = rand(45, 80); dropCoin(f); }
     }
   }
+  S.warriors.forEach((w, i) => { ensureWarriorTankPos(w, i); moveWarrior(w, dt); });
   for (const k of S.coins) if (k.y < k.fy) { k.y = Math.min(k.fy, k.y + 40 * dt); k.x += Math.sin(time * 2.5 + k.fy) * 12 * dt; }
   for (let i = coinFly.length - 1; i >= 0; i--) { coinFly[i].t += dt; if (coinFly[i].t >= 0.7) coinFly.splice(i, 1); }
   if (wipe && (wipe.t -= dt) <= 0) wipe = null;
@@ -529,6 +793,18 @@ function moveFish(f, dt) {
     sfx('eat'); addXp(1);
     for (let i = 0; i < 4; i++) fx.push({ x: target.x, y: target.y, vx: rand(-30, 30), vy: rand(-40, 0), life: 0.4, max: 0.4, col: '#ffcc80', r: 2 });
   }
+}
+function moveWarrior(w, dt) {
+  if (w.tx == null || Math.hypot(w.tx - w.x, w.ty - w.y) < 28 || Math.random() < dt * 0.14) {
+    w.tx = rand(110, CW - 110);
+    w.ty = rand(SURF_Y + 75, SAND_Y - 75);
+  }
+  const dx = w.tx - w.x, dy = w.ty - w.y, d = Math.hypot(dx, dy) || 1, spd = 38, k = Math.min(1, dt * 1.8);
+  w.vx += (dx / d * spd - w.vx) * k;
+  w.vy += (dy / d * spd * 0.65 - w.vy) * k;
+  w.x = clamp(w.x + w.vx * dt, 90, CW - 90);
+  w.y = clamp(w.y + w.vy * dt, SURF_Y + 70, SAND_Y - 70);
+  if (w.vx > 6) w.dir = 1; else if (w.vx < -6) w.dir = -1;
 }
 
 function drawFishSprite(c, sp, x, y, w, dir, tilt, t, ph, shiny, alpha = 1) {
@@ -579,6 +855,21 @@ function drawTank() {
       c.fillStyle = '#6d4c00'; c.font = 'bold 13px Segoe UI'; c.textAlign = 'center'; c.fillText('$', f.x, iy + 5);
     }
     if (f.shiny && Math.random() < 0.05) fx.push({ x: f.x + rand(-w / 2, w / 2), y: f.y + rand(-h / 2, h / 2), vx: 0, vy: -20, life: 0.6, max: 0.6, col: '#fff59d', r: 2.5 });
+  }
+  // Ngư Chiến bơi trực tiếp trong bể (bấm vào để mở Trang bị Ngư thủ)
+  for (const w of S.warriors) {
+    const b = WARRIORS[w.t], ly = warriorLayers(w);
+    const y = w.y + Math.sin(time * 2.2 + w.ph) * 4;
+    const tilt = clamp(Math.atan2(w.vy, Math.abs(w.vx) + 30) * 0.35, -0.25, 0.25);
+    c.save(); c.translate(w.x, y); c.scale(w.dir * 1.12, 1.12); c.rotate(tilt);
+    drawFighter(c, { wt: w.t, shape: b.shape, col: b.col, col2: b.col2, sprite: b.sprite, skinSprite: ly.skin, wingSprite: ly.wing, layers: ly }, time + w.ph);
+    c.restore();
+    const lbl = `${ELEM[b.el].ic} ${b.name}`;
+    c.font = 'bold 11px Segoe UI'; c.textAlign = 'center';
+    const tw = c.measureText(lbl).width + 14;
+    c.fillStyle = 'rgba(4,28,44,0.68)'; c.beginPath(); c.roundRect(w.x - tw / 2, y + 54, tw, 18, 9); c.fill();
+    c.strokeStyle = ELEM[b.el].col; c.lineWidth = 1.4; c.stroke();
+    c.fillStyle = '#fff'; c.fillText(lbl, w.x, y + 67);
   }
   c.strokeStyle = 'rgba(255,255,255,0.75)'; c.lineWidth = 1.3;
   bubbles.forEach(b => { c.beginPath(); c.arc(b.x, b.y, b.r, 0, TAU); c.stroke(); circle(c, b.x - b.r * 0.3, b.y - b.r * 0.3, b.r * 0.25, 'rgba(255,255,255,0.7)'); });
@@ -697,6 +988,12 @@ cv.addEventListener('mousedown', e => {
   const { x: mx, y: my } = canvasPos(e);
   if (placing) { placeFish(mx, my); return; }
   const ci = coinAt(mx, my); if (ci >= 0) { collectCoin(ci); return; }
+  for (let i = S.warriors.length - 1; i >= 0; i--) {
+    const w = S.warriors[i];
+    if (Math.abs(mx - w.x) < 68 && Math.abs(my - w.y) < 58) {
+      warGearId = w.id; gearSlot = 'all'; sfx('click'); openModal('war'); return;
+    }
+  }
   for (let i = S.fish.length - 1; i >= 0; i--) {
     const f = S.fish[i], w = fishW(f), h = w * aspect(f.sp);
     if (Math.abs(mx - f.x) < w * 0.5 && Math.abs(my - f.y) < h * 0.5 + 4) { openPop(f.id); sfx('click'); return; }
@@ -1060,29 +1357,129 @@ function drawTho(c, t) {
   c.beginPath(); c.moveTo(20, -10); c.lineTo(34, -12); c.lineTo(33, -7); c.lineTo(21, -6); c.closePath(); outlineFill(c, '#8d8d8d', '#424242', 1.2);
 }
 const ELEM_DRAW = { kim: drawKim, moc: drawMoc, thuy: drawThuy, hoa: drawHoa, tho: drawTho };
-// vẽ một ngư chiến (theo loại trong WARRIORS) hoặc quái (shape)
+function warriorLayers(w) {
+  const b = WARRIORS[w.t], eq = (w && w.eq) || {};
+  const wing = eq.jadeseal ? WING_DEFS[eq.jadeseal.wingId].sprite : null;
+  let maxRar = 1;
+  Object.values(eq).forEach(it => { if (it) maxRar = Math.max(maxRar, equipRarity(it), (it.enh || 0) >= 7 ? 4 : (it.enh || 0) >= 4 ? 3 : 1); });
+  const auraCol = maxRar >= 5 ? '#ff5252' : maxRar === 4 ? '#ba68c8' : maxRar === 3 ? '#ffca28' : maxRar === 2 ? '#66bb6a' : null;
+  if (eq.skin) return { skin: SKIN_DEFS[eq.skin.skinKey].spriteFor(b.fwId), wing, auraCol };
+  const rig = b.elem ? PAPERDOLL_RIG[b.fwId] : null;
+  if (!rig) return { skin: b.sprite, wing, auraCol };
+  const slots = {};
+  ['plackart', 'helmet', 'weapon'].forEach(sl => {
+    if (eq[sl]) slots[sl] = { src: equipIcon(eq[sl]), anc: rig.tierAnchors[sl] };
+    else if (rig.starter[sl]) slots[sl] = { src: rig.starter[sl], anc: rig.starterAnchors[sl] };
+  });
+  return { rig, body: rig.body, hand: rig.hand, wing, slots, auraCol };
+}
+function warriorSprites(w) {
+  const l = warriorLayers(w);
+  return { body: l.skin || WARRIORS[w.t].sprite, wing: l.wing };
+}
+function warriorPreviewHtml(w, maxW, maxH) {
+  const l = warriorLayers(w);
+  const aura = l.auraCol ? `filter:drop-shadow(0 0 8px ${l.auraCol})` : '';
+  const wingHtml = l.wing ? `<img class="wing" src="${l.wing}">` : '';
+  if (l.skin || !l.rig) return `${wingHtml}<img class="body" style="${aura}" src="${l.skin || WARRIORS[w.t].sprite}">`;
+  const [cw, ch] = l.rig.canvas;
+  const sc = Math.min(maxW / cw, maxH / ch);
+  const pw = Math.round(cw * sc), ph = Math.round(ch * sc);
+  const slotImg = s => s && s.src ? `<img class="pd-slot" src="${s.src}" style="left:${s.anc.cx*100}%;top:${s.anc.cy*100}%;width:${s.anc.boxW*100}%;height:${s.anc.boxH*100}%;transform:translate(-50%,-50%) rotate(${s.anc.rotDeg}deg)">` : '';
+  const order = l.rig.weaponOverHand
+    ? `${slotImg(l.slots.plackart)}${slotImg(l.slots.helmet)}<img class="pd-layer" src="${l.hand}">${slotImg(l.slots.weapon)}`
+    : `${slotImg(l.slots.plackart)}${slotImg(l.slots.helmet)}${slotImg(l.slots.weapon)}<img class="pd-layer" src="${l.hand}">`;
+  return `${wingHtml}<div class="pdoll" style="width:${pw}px;height:${ph}px;${aura}"><img class="pd-layer" src="${l.body}">${order}</div>`;
+}
+// vẽ một ngư chiến (theo loại trong WARRIORS, hoặc paperdoll từng món đang mặc) hoặc quái (shape)
 function drawFighter(c, o, t) {
   c.lineCap = 'round'; c.lineJoin = 'round';
+  const wingSrc = (o.layers && o.layers.wing) || o.wingSprite;
+  if (wingSrc) {
+    const wim = getSprite(wingSrc);
+    if (ready(wim)) {
+      const ww = 92, wh = ww * wim.naturalHeight / wim.naturalWidth;
+      c.save();
+      c.translate(-26, -10);
+      c.rotate(Math.sin(t * 6.5) * 0.09);
+      c.scale(1, 1 + Math.sin(t * 7) * 0.08);
+      c.drawImage(wim, -ww * 0.65, -wh * 0.55, ww, wh);
+      c.restore();
+    }
+  }
+  const sq = Math.sin(t * 5) * 0.03;
+  if (o.layers && !o.layers.skin && o.layers.rig) {
+    const L = o.layers, bim = getSprite(L.body), him = getSprite(L.hand);
+    if (ready(bim)) {
+      const [cw, ch] = L.rig.canvas, targetW = 136, H = targetW * ch / cw;
+      c.save();
+      if (o.flipX) c.scale(-1, 1);
+      c.scale(1 + sq, 1 - sq);
+      if (L.auraCol) { c.shadowColor = L.auraCol; c.shadowBlur = 12; }
+      c.drawImage(bim, -targetW / 2, -H / 2, targetW, H);
+      c.shadowBlur = 0;
+      const drawSlot = s => {
+        if (!s || !s.src) return;
+        const im = getSprite(s.src); if (!ready(im)) return;
+        const a = s.anc, sc = Math.min((a.boxW * targetW) / im.naturalWidth, (a.boxH * H) / im.naturalHeight);
+        const dw = im.naturalWidth * sc, dh = im.naturalHeight * sc;
+        c.save();
+        c.translate((a.cx - 0.5) * targetW, (a.cy - 0.5) * H);
+        c.rotate(a.rotDeg * Math.PI / 180);
+        c.drawImage(im, -dw / 2, -dh / 2, dw, dh);
+        c.restore();
+      };
+      drawSlot(L.slots.plackart);
+      drawSlot(L.slots.helmet);
+      if (L.rig.weaponOverHand) { if (ready(him)) c.drawImage(him, -targetW / 2, -H / 2, targetW, H); drawSlot(L.slots.weapon); }
+      else { drawSlot(L.slots.weapon); if (ready(him)) c.drawImage(him, -targetW / 2, -H / 2, targetW, H); }
+      c.restore();
+      return;
+    }
+  }
+  const spr = (o.layers && o.layers.skin) || o.skinSprite || o.sprite;
+  const im = spr ? getSprite(spr) : null;
+  if (ready(im)) {
+    const targetW = o.wt ? 116 : 110;
+    const h = targetW * im.naturalHeight / im.naturalWidth;
+    c.save();
+    if (o.flipX) c.scale(-1, 1);
+    c.scale(1 + sq, 1 - sq);
+    c.drawImage(im, -targetW / 2, -h / 2, targetW, h);
+    c.restore();
+    return;
+  }
   if (o.wt && WARRIORS[o.wt] && WARRIORS[o.wt].elem) ELEM_DRAW[WARRIORS[o.wt].el](c, t);
   else drawCreature(c, o.shape, o.col, o.col2, t);
 }
 
-const iconCache = {};
-function iconCreature(t) {
-  if (iconCache[t]) return iconCache[t];
-  const d = WARRIORS[t];
-  const c = document.createElement('canvas'); c.width = 150; c.height = 104;
-  const x = c.getContext('2d'); x.translate(82, 56); x.scale(0.85, 0.85);
-  drawFighter(x, { wt: t, shape: d.shape, col: d.col, col2: d.col2 }, 0.4);
-  return iconCache[t] = c.toDataURL();
+function iconCreature(t, w) {
+  if (w) return warriorSprites(w).body;
+  return WARRIORS[t].sprite;
 }
 
 // ============================================================
 //  WARRIORS & EXPEDITION
 // ============================================================
-function wStats(w) {
+function wBaseStats(w) {
   const b = WARRIORS[w.t], m = 1 + 0.12 * (w.lvl - 1);
   return { hp: Math.round(b.hp * m), atk: Math.round(b.atk * m), def: Math.round(b.def * m), spd: b.spd + Math.floor((w.lvl - 1) / 3) };
+}
+function wStats(w) {
+  const s = wBaseStats(w);
+  let hp = s.hp, atk = s.atk, def = s.def, spd = s.spd, pct = 0;
+  Object.values(w.eq || {}).forEach(it => {
+    if (!it) return;
+    const b = equipStats(it);
+    hp += b.hp || 0; atk += b.atk || 0; def += b.def || 0; spd += b.spd || 0;
+    pct += b.bonusPct || 0;
+  });
+  if (pct > 0) {
+    hp = Math.round(hp * (1 + pct));
+    atk = Math.round(atk * (1 + pct));
+    def = Math.round(def * (1 + pct));
+  }
+  return { hp, atk, def, spd };
 }
 const wNeed = l => 30 + l * 20;
 const trainCost = w => 60 * w.lvl;
@@ -1092,6 +1489,7 @@ function stageEnemies(ch, st) {
   const mk = (type, boss) => {
     const b = ENEMIES[type];
     return { name: b.name, el: b.el, shape: b.shape, col: b.col, col2: b.col2, skill: b.skill, boss,
+             sprite: b.sprite, flipX: !!b.flipX,
              hp: Math.round(b.hp * f * (boss ? 2.4 : 1)), atk: Math.round(b.atk * f * (boss ? 1.4 : 1)),
              def: Math.round(b.def * f * (boss ? 1.3 : 1)), spd: b.spd + (boss ? 2 : 0) + Math.floor(n / 6) };
   };
@@ -1112,8 +1510,9 @@ function mkUnit(o, side, i) {
 function startBattle(ch, st) {
   const team = S.warriors.filter(w => w.team);
   if (!team.length) { toast('Chưa có ngư chiến nào ra trận! Mở ⚔️ Ngư chiến.'); return; }
-  const allies = team.map((w, i) => { const b = WARRIORS[w.t];
-    return mkUnit({ name: b.name, el: b.el, wt: w.t, shape: b.shape, col: b.col, col2: b.col2, skill: b.skill, ...wStats(w), ref: w }, 0, i); });
+  const allies = team.map((w, i) => { const b = WARRIORS[w.t], ly = warriorLayers(w);
+    return mkUnit({ name: b.name, el: b.el, wt: w.t, shape: b.shape, col: b.col, col2: b.col2, skill: b.skill,
+                    sprite: b.sprite, skinSprite: ly.skin, wingSprite: ly.wing, layers: ly, ...wStats(w), ref: w }, 0, i); });
   const enemies = stageEnemies(ch, st).map((e, i) => mkUnit(e, 1, i));
   B = { ch, st, n: ch * 5 + st, allies, enemies, queue: [], round: 0, act: null, wait: 1.2, log: [], result: null, shake: 0 };
   view = 'battle'; fx = []; ftexts = [];
@@ -1255,7 +1654,7 @@ function updateBattle(dt) {
 }
 function finishBattle(win, fled = false) {
   const n = B.n, ch = B.ch, first = win && n === S.progress;
-  const r = { gold: 0, pearl: 0, wxp: 0, egg: null, xp: 0, ups: [] };
+  const r = { gold: 0, pearl: 0, wxp: 0, egg: null, eq: null, xp: 0, ups: [] };
   if (win) {
     r.gold = (40 + n * 30) * (first ? 2 : 1);
     r.pearl = first ? 2 + ch * 2 + (B.st === 4 ? 4 : 0) : (Math.random() < 0.25 ? 1 : 0);
@@ -1263,6 +1662,19 @@ function finishBattle(win, fled = false) {
     // rơi trứng: chỉ những loài đã mở khóa
     const pool = Object.keys(S.disc).filter(id => SPECIES[id].rar <= ch + 2);
     if (pool.length && Math.random() < 0.35) r.egg = pick(pool);
+    // rơi trang bị theo chương (boss chắc chắn rơi + 25% rơi thêm Cánh/Skin)
+    if (B.st === 4 || Math.random() < 0.55) {
+      const minT = clamp(ch + 1, 1, 5), maxT = clamp(ch + (B.st === 4 ? 2 : 1), 1, 5);
+      const weights = B.st === 4 ? [10, 30, 35, 18, 7] : [35, 35, 20, 8, 2];
+      r.eq = rollEquipItem(minT, maxT, weights);
+      S.equips.push(r.eq);
+    }
+    if (B.st === 4 && Math.random() < 0.25) {
+      r.bonusEq = Math.random() < 0.55
+        ? makeEquip({ slot:'jadeseal', fw:0, wingId:pick(Object.keys(WING_DEFS)) })
+        : makeEquip({ slot:'skin', fw:Math.floor(rand(1, 6)), skinKey:pick(Object.keys(SKIN_DEFS)) });
+      S.equips.push(r.bonusEq);
+    }
     if (first) S.progress++;
     S.st.wins++;
     sfx('win');
@@ -1276,11 +1688,13 @@ function finishBattle(win, fled = false) {
   if (r.egg) S.bag[r.egg] = (S.bag[r.egg] || 0) + 1;
   B.result = { win };
   save(); updateTop();
+  const fmtEq = it => it ? `<div><img src="${equipIcon(it)}" style="width:26px;height:26px;vertical-align:middle"> Nhận <b style="color:${RARITY_META[equipRarity(it)].col}">${equipName(it)}</b> (${equipStatStr(it)})</div>` : '';
+  const eqHtml = fmtEq(r.eq) + fmtEq(r.bonusEq);
   const el = $('result');
   el.innerHTML = `<h1 style="color:${win ? '#ffd54f' : '#ef5350'}">${win ? 'CHIẾN THẮNG!' : fled ? 'RÚT LUI' : 'THẤT BẠI'}</h1>
     <div class="rw">${r.gold ? `💰 +${r.gold} vàng${first ? ' (lần đầu x2)' : ''}<br>` : ''}${r.pearl ? `🦪 +${r.pearl} ngọc trai<br>` : ''}
-    ${r.wxp ? `⭐ Ngư chiến +${r.wxp} kinh nghiệm<br>` : ''}${r.egg ? `🎒 Nhận 1 ${SPECIES[r.egg].name} (trong Kho cá)<br>` : ''}${r.ups.map(x => '⬆️ ' + x).join('<br>')}
-    ${!win && !fled ? '<br><span style="font-size:14px;opacity:.8">Mẹo: huấn luyện hoặc mua thêm ngư chiến rồi quay lại!</span>' : ''}</div>
+    ${r.wxp ? `⭐ Ngư chiến +${r.wxp} kinh nghiệm<br>` : ''}${r.egg ? `🎒 Nhận 1 ${SPECIES[r.egg].name} (trong Kho cá)<br>` : ''}${eqHtml}${r.ups.map(x => '⬆️ ' + x).join('<br>')}
+    ${!win && !fled ? '<br><span style="font-size:14px;opacity:.8">Mẹo: huấn luyện hoặc mặc thêm trang bị cho ngư chiến rồi quay lại!</span>' : ''}</div>
     <button class="gold" style="font-size:18px;padding:10px 40px" data-act="endBattle">Tiếp tục</button>`;
   setTimeout(() => el.classList.remove('hidden'), fled ? 0 : 700);
 }
@@ -1403,9 +1817,9 @@ function livePop() {
 // ============================================================
 //  UI: modals
 // ============================================================
-let modal = null, subTab = {};
+let modal = null, subTab = {}, warGearId = null, gearSlot = 'all', eqShopCat = 'all';
 const MODALS = {
-  shop:  { title: '🛒 Cửa hàng', tabs: [['fish', '🐠 Cá cảnh'], ['item', '🍤 Vật phẩm'], ['war', '⚔️ Ngư chiến']], render: mShop },
+  shop:  { title: '🛒 Cửa hàng', tabs: [['fish', '🐠 Cá cảnh'], ['item', '🍤 Vật phẩm'], ['war', '⚔️ Ngư chiến'], ['equip', '🛡️ Trang bị']], render: mShop },
   bag:   { title: '🎒 Kho cá', render: mBag },
   breed: { title: '💞 Lai giống', render: mBreed },
   war:   { title: '⚔️ Ngư chiến của bạn', render: mWar },
@@ -1415,7 +1829,7 @@ const MODALS = {
   profile: { title: '👤 Hồ sơ người chơi', render: mProfile },
   settings: { title: '⚙️ Cài đặt', render: mSettings },
 };
-function openModal(k) { if (view !== 'tank') return; modal = k; closePop(); stopPlacing(); renderModal(); $('modal').classList.remove('hidden'); }
+function openModal(k) { if (view !== 'tank') return; modal = k; if (k !== 'war') warGearId = null; closePop(); stopPlacing(); renderModal(); $('modal').classList.remove('hidden'); }
 function closeModal() { modal = null; $('modal').classList.add('hidden'); }
 function renderModal() {
   if (!modal) return;
@@ -1467,13 +1881,41 @@ function mShop() {
       <div class="item"><div class="pic" style="font-size:50px">🧽</div><div class="nm">Lau hồ</div><div class="sm">Miễn phí, bấm 🧽 dưới thanh công cụ</div></div>
     </div>`;
   }
-  let h = khacChart() + '<div class="grid4">';
-  Object.entries(WARRIORS).forEach(([id, w]) => {
-    const lock = S.lvl < w.lvl, price = w.cost.gold ? w.cost.gold + ' 💰' : w.cost.pearl + ' 🦪';
-    const can = w.cost.gold ? S.gold >= w.cost.gold : S.pearl >= w.cost.pearl;
-    h += `<div class="item"><div class="pic"><img src="${iconCreature(id)}"></div><div class="nm">${w.name}</div><div class="sm">${elemTag(w.el)}</div>
-      <div class="sm">❤${w.hp} ⚔${w.atk} 🛡${w.def} ⚡${w.spd}</div><div class="sm"><b>${w.skill.name}</b>: ${w.desc}</div>
-      <button class="gold" data-act="buyWar" data-t="${id}" ${lock || !can ? 'disabled' : ''}>${lock ? '🔒 Cấp ' + w.lvl : price}</button></div>`;
+  if (t === 'war') {
+    let h = khacChart() + '<div class="grid4">';
+    Object.entries(WARRIORS).forEach(([id, w]) => {
+      const lock = S.lvl < w.lvl, price = w.cost.gold ? w.cost.gold + ' 💰' : w.cost.pearl + ' 🦪';
+      const can = w.cost.gold ? S.gold >= w.cost.gold : S.pearl >= w.cost.pearl;
+      h += `<div class="item"><div class="pic"><img src="${iconCreature(id)}"></div><div class="nm">${w.name}</div><div class="sm">${elemTag(w.el)}</div>
+        <div class="sm">❤${w.hp} ⚔${w.atk} 🛡${w.def} ⚡${w.spd}</div><div class="sm"><b>${w.skill.name}</b>: ${w.desc}</div>
+        <button class="gold" data-act="buyWar" data-t="${id}" ${lock || !can ? 'disabled' : ''}>${lock ? '🔒 Cấp ' + w.lvl : price}</button></div>`;
+    });
+    return h + '</div>';
+  }
+  return mShopEquip();
+}
+function mShopEquip() {
+  let h = `<div class="hint">Cửa hàng chỉ bán <b>trang bị cơ bản nhất (Bậc 1 · Thường)</b>. Trang bị bậc cao (Bậc 2–5), phẩm chất Hiếm–Thần, Cánh Ngọc Ấn và Skin săn được khi vượt ải &amp; hạ Boss trong 🗺️ Viễn chinh!</div>`;
+  const cats = [
+    ['all','📦 Tất cả cơ bản'], ['helmet','🪖 Mũ'], ['plackart','🛡️ Giáp'], ['weapon','⚔️ Vũ khí'], ['acc','💍 Phụ kiện'],
+  ];
+  h += `<div class="pills">${cats.map(([k, l]) => `<div class="pill ${eqShopCat === k ? 'on' : ''}" data-act="eqShopCat" data-k="${k}">${l}</div>`).join('')}</div>`;
+  const slots = eqShopCat === 'all' ? STANDARD_SLOTS
+    : eqShopCat === 'acc' ? ['ring','bracelet','belt','necklace'] : [eqShopCat];
+  h += '<div class="grid">';
+  slots.forEach(sl => {
+    const fws = EQUIP_SLOTS[sl].classSpecific ? [1,2,3,4,5] : [0];
+    fws.forEach(fw => {
+      const it = { slot:sl, fw, tier:1, rar:1 };
+      const cost = equipCost(sl, 1, 1);
+      const can = S.gold >= cost.gold;
+      h += `<div class="item rar1">
+        <div class="pic"><img src="${equipIcon(it)}"></div>
+        <div class="nm">${equipName(it)}</div><span class="rtag rtag1">Thường</span>
+        <div class="sm">${equipStatStr(it)}</div>
+        <button class="gold" data-act="buyEquip" data-slot="${sl}" data-fw="${fw}" data-tier="1" data-rar="1" ${can ? '' : 'disabled'}>${cost.gold} 💰</button>
+      </div>`;
+    });
   });
   return h + '</div>';
 }
@@ -1533,18 +1975,124 @@ function pendHtml() {
 }
 
 function mWar() {
+  if (warGearId != null) {
+    const w = S.warriors.find(x => x.id === warGearId);
+    if (w) return mWarGear(w);
+    warGearId = null;
+  }
   const team = S.warriors.filter(w => w.team).length;
-  let h = `<div class="hint">Đội hình ${team}/${MAX_TEAM} · Sức mạnh đội: <b>${teamPower()}</b> · Mua thêm ngư chiến ở 🛒 Cửa hàng.</div>${khacChart()}<div class="grid4">`;
+  let h = `<div class="hint">Đội hình ${team}/${MAX_TEAM} · Sức mạnh đội: <b>${teamPower()}</b> · Túi trang bị: <b>${S.equips.length} món</b> · Mua thêm ở 🛒 Cửa hàng.</div>${khacChart()}<div class="grid4">`;
   S.warriors.forEach(w => {
     const b = WARRIORS[w.t], s = wStats(w), tc = trainCost(w);
-    h += `<div class="item ${w.team ? 'sel' : ''}"><div class="pic"><img src="${iconCreature(w.t)}"></div>
-      <div class="nm">${b.name} <span style="color:#ef6c00">Lv ${w.lvl}</span></div><div class="sm">${elemTag(b.el)}</div>
+    const eqIcons = SLOT_KEYS.map(k => w.eq && w.eq[k] ? `<img src="${equipIcon(w.eq[k])}" title="${equipName(w.eq[k])}">` : '').join('');
+    h += `<div class="item ${w.team ? 'sel' : ''}">
+      <div class="wprev">${warriorPreviewHtml(w, 120, 82)}</div>
+      <div class="nm">${b.name} <span style="color:#ef6c00">Lv ${w.lvl}</span></div><div class="sm">${elemTag(b.el)} · ${warriorRank(w.lvl)}</div>
       <div class="sm">❤${s.hp} ⚔${s.atk} 🛡${s.def} ⚡${s.spd}</div><div class="sm"><b>${b.skill.name}</b>: ${b.desc}</div>
+      ${eqIcons ? `<div class="eqstrip">${eqIcons}</div>` : '<div class="sm" style="opacity:.5">Chưa mặc trang bị</div>'}
       <div class="bar" style="width:100%"><div class="bx" style="width:${w.xp / wNeed(w.lvl) * 100}%"></div></div>
-      <button class="${w.team ? 'green' : 'ghost'}" data-act="team" data-id="${w.id}">${w.team ? '✅ Ra trận' : 'Đang nghỉ'}</button>
-      <button class="gold" data-act="train" data-id="${w.id}" ${S.gold < tc || w.lvl >= 30 ? 'disabled' : ''}>Huấn luyện ${tc}💰</button></div>`;
+      <div class="row" style="width:100%;gap:5px;margin-top:3px">
+        <button class="${w.team ? 'green' : 'ghost'}" style="flex:1;padding:6px 4px" data-act="team" data-id="${w.id}">${w.team ? '✅ Ra trận' : 'Đang nghỉ'}</button>
+        <button style="padding:6px 8px" data-act="openWarGear" data-id="${w.id}">🛡️ Đồ</button>
+      </div>
+      <button class="gold" style="width:100%" data-act="train" data-id="${w.id}" ${S.gold < tc || w.lvl >= 30 ? 'disabled' : ''}>Huấn luyện ${tc}💰</button></div>`;
   });
   return h + '</div>';
+}
+function mWarGear(w) {
+  const b = WARRIORS[w.t], base = wBaseStats(w), tot = wStats(w), eq = w.eq || {};
+  const diff = (k) => tot[k] > base[k] ? ` <span style="color:#80e27e">(+${tot[k] - base[k]})</span>` : '';
+  const slotBox = k => {
+    const it = eq[k], sl = EQUIP_SLOTS[k], on = gearSlot === k ? 'on' : '';
+    if (!it) return `<div class="gslot ${on}" data-act="selGearSlot" data-slot="${k}"><span style="opacity:.4;font-size:15px">＋</span><span>${sl.name}</span></div>`;
+    const r = equipRarity(it);
+    return `<div class="gslot rar${r} ${on}" data-act="selGearSlot" data-slot="${k}" title="${equipName(it)}: ${equipStatStr(it)}">
+      ${it.enh ? `<span class="ebadge">+${it.enh}</span>` : ''}
+      <img src="${equipIcon(it)}"><span>${sl.name}</span>
+    </div>`;
+  };
+
+  const activeSlot = gearSlot !== 'all' && gearSlot !== 'acc' && gearSlot !== 'special' ? gearSlot : null;
+  const selItem = activeSlot ? eq[activeSlot] : null;
+  let inspectHtml = `<div class="gear-inspect"><div class="grow" style="opacity:.85">Bấm vào từng ô trang bị xung quanh Ngư Thủ để lọc kho đồ hoặc cường hóa (+1 → +9).</div></div>`;
+  if (selItem) {
+    const r = equipRarity(selItem), ec = enhanceCost(selItem);
+    const canEnh = ec > 0 && S.gold >= ec;
+    inspectHtml = `<div class="gear-inspect rar${r}">
+      <img src="${equipIcon(selItem)}" style="width:36px;height:36px;object-fit:contain">
+      <div class="grow">
+        <div><b>${equipName(selItem)}</b> <span class="rtag rtag${r}">${RARITY_META[r].name}</span></div>
+        <div style="color:#bfeaff">${equipStatStr(selItem)}</div>
+      </div>
+      ${STANDARD_SLOTS.includes(selItem.slot) ? `<button class="gold" style="padding:4px 7px;font-size:11px" data-act="enhanceEquipped" data-wid="${w.id}" data-slot="${activeSlot}" ${canEnh ? '' : 'disabled'}>${(selItem.enh||0) >= MAX_ENH ? 'MAX +9' : `🔨 +${(selItem.enh||0)+1} (${ec}💰)`}</button>` : ''}
+      <button class="red" style="padding:4px 7px;font-size:11px" data-act="unequipSlot" data-id="${w.id}" data-slot="${activeSlot}">Gỡ</button>
+    </div>`;
+  }
+
+  const compat = S.equips.filter(it => {
+    if (gearSlot === 'acc') { if (!['ring','bracelet','belt','necklace'].includes(it.slot)) return false; }
+    else if (gearSlot === 'special') { if (!['jadeseal','skin'].includes(it.slot)) return false; }
+    else if (gearSlot !== 'all' && it.slot !== gearSlot) return false;
+    if (EQUIP_SLOTS[it.slot].classSpecific && it.fw !== b.fwId) return false;
+    return true;
+  }).sort((a, c) => equipRarity(c) - equipRarity(a) || (c.tier || 0) - (a.tier || 0) || (c.enh || 0) - (a.enh || 0));
+
+  const invHtml = compat.length ? `<div class="inv-grid">${compat.map(it => {
+    const r = equipRarity(it);
+    return `<div class="inv-card rar${r}" title="${equipName(it)}: ${equipStatStr(it)}">
+      <div class="ipic">${it.enh ? `<span class="ebadge">+${it.enh}</span>` : ''}<img src="${equipIcon(it)}"></div>
+      <div class="nm">${equipName(it)}</div>
+      <span class="rtag rtag${r}">${RARITY_META[r].name}</span>
+      <div class="sm">${equipStatStr(it)}</div>
+      <div class="row" style="gap:4px;width:100%;margin-top:2px">
+        <button class="green" style="flex:1;padding:4px 2px;font-size:11px" data-act="equipItem" data-wid="${w.id}" data-eid="${it.id}">Mặc</button>
+        <button class="ghost" style="padding:4px 6px;font-size:10px" data-act="sellEquip" data-eid="${it.id}">+${equipSellPrice(it)}</button>
+      </div>
+    </div>`;
+  }).join('')}</div>` : `<div class="hint">Kho trống hoặc chưa có món phù hợp cho ${b.name}. Mua cơ bản ở 🛒 Cửa hàng → 🛡️ Trang bị hoặc săn ở 🗺️ Viễn chinh!</div>`;
+
+  const cats = [
+    ['all', `Tất cả (${S.equips.length})`], ['helmet', 'Mũ'], ['plackart', 'Giáp'],
+    ['weapon', 'Vũ khí'], ['acc', 'Phụ kiện'], ['special', 'Cánh/Skin'],
+  ];
+
+  return `<div class="gear-wrap">
+    <div class="gear-left">
+      <div class="gear-title-bar">
+        <button class="ghost" style="padding:2px 8px;font-size:11px" data-act="closeWarGear">← Đội hình</button>
+        <span>🛡️ TRANG BỊ NGƯ THỦ</span>
+        <span>${elemTag(b.el)}</span>
+      </div>
+      <div class="gear-top-row">${slotBox('helmet')}${slotBox('skin')}${slotBox('jadeseal')}</div>
+      <div class="gear-arena">
+        <div class="gear-side-col">${slotBox('plackart')}</div>
+        <div class="gear-stage">
+          ${S.warriors.length > 1 ? `<button class="gear-nav l" data-act="prevWarGear" title="Ngư chiến trước">◀</button><button class="gear-nav r" data-act="nextWarGear" title="Ngư chiến tiếp">▶</button>` : ''}
+          ${warriorPreviewHtml(w, 210, 152)}
+        </div>
+        <div class="gear-side-col">${slotBox('ring')}${slotBox('bracelet')}</div>
+      </div>
+      <div class="gear-bot-row">${slotBox('necklace')}${slotBox('belt')}${slotBox('weapon')}</div>
+      <div class="gear-rank">${b.name} · Lv.${w.lvl} · <span style="color:#80deea">${warriorRank(w.lvl)}</span></div>
+      <div class="gear-stat-row">
+        <span>❤ ${tot.hp}${diff('hp')}</span>
+        <span>⚔ ${tot.atk}${diff('atk')}</span>
+        <span>🛡 ${tot.def}${diff('def')}</span>
+        <span>⚡ ${tot.spd}${diff('spd')}</span>
+      </div>
+      ${inspectHtml}
+      <div class="row" style="gap:6px">
+        <button class="gold" style="flex:1" data-act="autoEquip" data-id="${w.id}">⚡ Tự mặc đồ mạnh nhất</button>
+      </div>
+    </div>
+    <div class="gear-right">
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <div class="pills" style="margin:0">${cats.map(([k, l]) => `<div class="pill ${gearSlot === k ? 'on' : ''}" data-act="selGearSlot" data-slot="${k}">${l}</div>`).join('')}</div>
+        <button class="ghost" style="padding:5px 10px;font-size:11px;flex:none" data-act="sortEquips">⇅ Sắp xếp</button>
+      </div>
+      <div style="flex:1;overflow-y:auto;padding-right:2px">${invHtml}</div>
+    </div>
+  </div>`;
 }
 
 function mExp() {
@@ -1687,6 +2235,7 @@ function doAct(a, d) {
       for (let i = 0; i < n; i++) pellets.push({ x: rand(80, CW - 80), y: rand(SURF_Y, SURF_Y + 60), life: 15, ph: rand(0, 6) });
       break;
     }
+    case 'fishLab': sfx('click'); window.open('fish-lab.html', '_blank'); return;
     case 'gift': {
       const now = Date.now();
       if (now < S.giftAt) { toast(`🎁 Quà tiếp theo sau ${fmtTime((S.giftAt - now) / 1000)}`); return; }
@@ -1716,8 +2265,94 @@ function doAct(a, d) {
       if (w.cost.gold) { if (S.gold < w.cost.gold) return; S.gold -= w.cost.gold; }
       else { if (S.pearl < w.cost.pearl) return; S.pearl -= w.cost.pearl; }
       const team = S.warriors.filter(x => x.team).length < MAX_TEAM;
-      S.warriors.push({ id: S.nextId++, t: d.t, lvl: 1, xp: 0, team });
+      const nw = { id: S.nextId++, t: d.t, lvl: 1, xp: 0, team, eq: {} };
+      ensureWarriorTankPos(nw, S.warriors.length);
+      S.warriors.push(nw);
       sfx('level'); toast(`⚔️ Chiêu mộ ${w.name}${team ? ' (đã vào đội)' : ''}`, 'gold');
+      break;
+    }
+    case 'eqShopCat': eqShopCat = d.k; sfx('click'); break;
+    case 'buyEquip': {
+      if (+d.tier !== 1 || +d.rar !== 1 || !STANDARD_SLOTS.includes(d.slot)) return;
+      const cost = equipCost(d.slot, 1, 1);
+      if (S.gold < cost.gold) return;
+      S.gold -= cost.gold;
+      const it = makeEquip({ slot:d.slot, fw:+d.fw, tier:1, rar:1 });
+      S.equips.push(it); sfx('coin'); toast(`🛡️ Đã mua ${equipName(it)}!`);
+      break;
+    }
+    case 'openWarGear': warGearId = +d.id; gearSlot = 'all'; sfx('click'); break;
+    case 'closeWarGear': warGearId = null; sfx('click'); break;
+    case 'prevWarGear':
+    case 'nextWarGear': {
+      const idx = S.warriors.findIndex(x => x.id === warGearId);
+      if (idx >= 0 && S.warriors.length > 1) {
+        const dir = a === 'nextWarGear' ? 1 : -1;
+        warGearId = S.warriors[(idx + dir + S.warriors.length) % S.warriors.length].id;
+        sfx('click');
+      }
+      break;
+    }
+    case 'selGearSlot': gearSlot = (gearSlot === d.slot && d.slot !== 'all') ? 'all' : d.slot; sfx('click'); break;
+    case 'enhanceEquipped': {
+      const w = S.warriors.find(x => x.id === +d.wid);
+      const it = w && w.eq && w.eq[d.slot];
+      const c = enhanceCost(it);
+      if (!it || !c || S.gold < c) return;
+      S.gold -= c; it.enh = (it.enh || 0) + 1;
+      sfx('level'); toast(`🔨 Cường hóa ${equipName(it)} thành công!`, 'gold');
+      break;
+    }
+    case 'sortEquips': {
+      S.equips.sort((a, b) => equipRarity(b) - equipRarity(a) || (b.tier || 0) - (a.tier || 0) || (b.enh || 0) - (a.enh || 0) || SLOT_KEYS.indexOf(a.slot) - SLOT_KEYS.indexOf(b.slot));
+      sfx('click'); toast('⇅ Đã sắp xếp kho trang bị!');
+      break;
+    }
+    case 'equipItem': {
+      const w = S.warriors.find(x => x.id === +d.wid), idx = S.equips.findIndex(x => x.id === +d.eid);
+      if (!w || idx < 0) return;
+      const it = S.equips[idx];
+      if (EQUIP_SLOTS[it.slot].classSpecific && it.fw !== WARRIORS[w.t].fwId) return;
+      w.eq = w.eq || {};
+      S.equips.splice(idx, 1);
+      if (w.eq[it.slot]) S.equips.push(w.eq[it.slot]);
+      w.eq[it.slot] = it;
+      sfx('level'); toast(`✅ Đã mặc ${equipName(it)}`);
+      break;
+    }
+    case 'unequipSlot': {
+      const w = S.warriors.find(x => x.id === +d.id);
+      if (!w || !w.eq || !w.eq[d.slot]) return;
+      S.equips.push(w.eq[d.slot]);
+      delete w.eq[d.slot];
+      sfx('click'); break;
+    }
+    case 'autoEquip': {
+      const w = S.warriors.find(x => x.id === +d.id); if (!w) return;
+      const fwId = WARRIORS[w.t].fwId;
+      w.eq = w.eq || {};
+      const score = it => { const s = equipStats(it); return (s.hp||0)/4 + (s.atk||0)*2 + (s.def||0)*1.5 + (s.spd||0) + (s.bonusPct||0)*500; };
+      let changed = 0;
+      SLOT_KEYS.forEach(sl => {
+        const pool = S.equips.filter(it => it.slot === sl && (!EQUIP_SLOTS[sl].classSpecific || it.fw === fwId));
+        if (!pool.length) return;
+        pool.sort((a, b) => score(b) - score(a));
+        const best = pool[0];
+        if (!w.eq[sl] || score(best) > score(w.eq[sl])) {
+          S.equips.splice(S.equips.indexOf(best), 1);
+          if (w.eq[sl]) S.equips.push(w.eq[sl]);
+          w.eq[sl] = best; changed++;
+        }
+      });
+      sfx(changed ? 'level' : 'click');
+      toast(changed ? `⚡ Đã tự trang bị ${changed} món mạnh hơn!` : 'Đang mặc đồ tối ưu nhất rồi!');
+      break;
+    }
+    case 'sellEquip': {
+      const idx = S.equips.findIndex(x => x.id === +d.eid); if (idx < 0) return;
+      const [it] = S.equips.splice(idx, 1);
+      const val = equipSellPrice(it); S.gold += val;
+      sfx('coin'); toast(`Đã bán ${equipName(it)}: +${val} vàng`);
       break;
     }
     case 'pickBreed': {
